@@ -3,13 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RoLimiteds</title>
+<title>RoLimiteds: Roblox Limited Value Game – Over/Under, W or L Trade</title>
 <meta name="description" content="Roblox limited value game: guess if a limited's value is over or under, pick which is worth more, call trades a W or L, play the daily challenge, test how OG you are and answer endless Roblox game and item quizzes. Real Rolimons values, updated every hour. English and Turkish.">
 <meta name="robots" content="index, follow">
+<link rel="canonical" href="https://rolimiteds.pro/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="RoLimiteds">
+<meta property="og:url" content="https://rolimiteds.pro/">
 <meta property="og:title" content="RoLimiteds: Roblox limited value game">
 <meta property="og:description" content="Over or under? W or L trade? Real Rolimons values, endless Roblox quizzes and a daily challenge.">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://rolimiteds.pro/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://rolimiteds.pro/og.png">
 <meta name="theme-color" content="#191b1d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='6' width='52' height='52' rx='13' fill='%2300b06f' transform='rotate(-7 32 32)'/%3E%3Cpath d='M22 48V16h12a9 9 0 0 1 2 17.8L44 48h-8l-7-13h-1v13z M28 22v8h5a4 4 0 0 0 0-8z' fill='%23fff' fill-rule='evenodd'/%3E%3Cpath d='M41 13l7 0 0 7' stroke='%23f6b702' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://tr.rbxcdn.com">
@@ -588,13 +595,15 @@ const PATHS={home:'',ranked:'ranked','over-under':'over-under',which:'worth-more
 const views=Object.keys(PATHS),BYPATH=Object.fromEntries(views.map(v=>[PATHS[v],v]));
 const NAMES=t=>({home:t.n0,ranked:t.n9,'over-under':t.n1,which:t.n2,trade:t.n3,daily:t.n4,og:t.n6,games:t.n5,leaderboard:t.n8});
 let cur='';
-const viewFromUrl=()=>{const h=location.hash.slice(1);if(views.includes(h))return h;const p=location.pathname.replace(/^\/+|\/+$/g,'').split('/').pop();return BYPATH[p]||'home'};
+// the page's own <title> is written for search engines; keep it on the page the visit started on
+const TITLE0=document.title;let cur0='';
+const viewFromUrl=()=>{const h=location.hash.slice(1);if(views.includes(h))return h;const p=location.pathname.replace(/^\/+|\/+$/g,'').replace(/\.html$/,'').split('/').pop();return BYPATH[p]||'home'};
 const route=()=>{const h=viewFromUrl();
  if(location.hash&&views.includes(location.hash.slice(1)))history.replaceState(null,'','/'+PATHS[h]);
  if(cur==='ranked'&&h!=='ranked')rkLeave();const changed=cur&&cur!==h;cur=h;
  views.forEach(v=>$('#v-'+v).classList.toggle('on',v===h));
  $('#crumb').hidden=h==='home';$('#crumbT').textContent=NAMES(L())[h];$('#crumbLb').hidden=h==='leaderboard';
- const n=NAMES(L())[h];document.title=h==='home'?'RoLimiteds':n+' · RoLimiteds';
+ const n=NAMES(L())[h];document.title=!cur0||h===cur0?(cur0=h,TITLE0):h==='home'?'RoLimiteds':n+' · RoLimiteds';
  if(changed){scrollTo(0,0);onView?.(h)}};
 const go=path=>{if(location.pathname!==path){history.pushState(null,'',path);route();play('click')}};
 addEventListener('popstate',route);addEventListener('hashchange',route);
