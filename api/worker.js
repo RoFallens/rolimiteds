@@ -85,14 +85,32 @@ function weekOf(t = Date.now()) {
 // well-known classics (same list the data script starts from)
 const CLASSICS = new Set([1818, 189707, 47324, 192800, 13822889, 17541193, 54865335, 69184822, 137885680, 185655149, 164051105, 142823291, 183364845, 155615604, 277751860, 286090429, 205224386, 379614936, 566399244, 370731277, 920587237, 1224212277, 735030788, 738339342, 863266079, 606849621]);
 let DATA = null, DATA_AT = 0;
+// Live values straight from Rolimons, cached 10 minutes, so the site never waits for the hourly GitHub job.
+let LIVE = null, LIVE_AT = 0;
+async function live() {
+  if (LIVE && Date.now() - LIVE_AT < 10 * 60e3) return LIVE;
+  try {
+    const r = await fetch("https://api.rolimons.com/items/v2/itemdetails", { headers: { "User-Agent": "rolimiteds-site/1.0" }, cf: { cacheTtl: 600, cacheEverything: true } });
+    const j = r.ok ? await r.json() : null;
+    if (j && j.items && Object.keys(j.items).length > 500) {
+      const items = {};
+      for (const [id, x] of Object.entries(j.items)) items[id] = [x[2], x[3] > 0 ? x[3] : 0, x[5], x[6], x[7] === 1 ? 1 : 0, x[9] === 1 ? 1 : 0];
+      LIVE = { t: Date.now(), items }; LIVE_AT = Date.now();
+    }
+  } catch (e) { console.error("rolimons", e); }
+  return LIVE;
+}
+const overlay = (items, L) => { if (!L) return items; for (const x of items) { const l = L.items[x.id]; if (l) { x.r = l[0]; x.v = l[1]; x.d = l[2]; x.t = l[3]; x.p = l[4]; x.x = l[5]; } } return items; };
+
 async function data(env) {
-  if (DATA && Date.now() - DATA_AT < 30 * 60e3) return DATA;
+  if (DATA && Date.now() - DATA_AT < 10 * 60e3) return DATA;
   let d = env.DATA_LOCAL;
   if (!d) {
     const r = await fetch(env.DATA_URL || "https://raw.githubusercontent.com/RoFallens/rolimiteds/main/data.json", { cf: { cacheTtl: 600 } });
     if (!r.ok) throw new Error("data.json " + r.status);
     d = await r.json();
   }
+  overlay(d.items, await live());
   DATA = {
     items: d.items.filter((x) => x.v > 0 && x.i && x.p !== 1),
     old: d.games.filter((x) => x.i && x.y && x.y <= 2016 && (CLASSICS.has(x.p) || x.v >= 3e8)),
@@ -259,6 +277,11 @@ export default {
           return json({ ok: true });
         }
 
+        case "/values": {
+          const L = await live();
+          if (!L) return err("no_values", 503);
+          return new Response(JSON.stringify(L), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=300", ...CORS } });
+        }
         case "/board": {
           // one board: this week's best ranked runs
           const w = weekOf();
