@@ -8,4 +8,4 @@ crons = ["*/30 * * * *"]
 [[d1_databases]]
 binding = "DB"
 database_name = "wol"
-database_id = "FILL_IN_AFTER_CREATING_THE_DATABASE"
+database_id = "fe31f2d8-447b-4f2f-ba96-391afa7db0bf"

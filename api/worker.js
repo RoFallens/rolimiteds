@@ -27,8 +27,12 @@ const pickWords = () => {
 };
 const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z]+/g, " ").trim();
 
+// Roblox often refuses requests from Cloudflare's servers, so on failure the same call
+// is retried through roproxy.com, a public mirror of the Roblox APIs.
 async function rbx(url, opt) {
-  const r = await fetch(url, { ...opt, headers: { ...UA, ...(opt?.headers || {}) } });
+  const go = (u) => fetch(u, { ...opt, headers: { ...UA, ...(opt?.headers || {}) } });
+  let r = await go(url);
+  if (!r.ok && url.includes(".roblox.com")) r = await go(url.replace(".roblox.com", ".roproxy.com"));
   if (!r.ok) throw new Error(`${url} ${r.status}`);
   return r.json();
 }
@@ -160,7 +164,7 @@ export default {
       return err("not_found", 404);
     } catch (e) {
       console.error(e);
-      return err("server", 502);
+      return json({ error: "server", detail: String(e.message || e).slice(0, 200) }, 502);
     }
   },
 
