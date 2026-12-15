@@ -870,7 +870,7 @@ function bindShare(){const b=$('#dShare');if(!b)return;b.onclick=async()=>{const
 const dailyDot=()=>{$('#dailyDot').hidden=S.daily.day===dayKey()&&S.daily.done};
 
 /* ---------- Roblox account + leaderboard (needs the API in /api, a Cloudflare Worker) ---------- */
-const API=['localhost','127.0.0.1'].includes(location.hostname)?'http://localhost:8787':'https://wol-api.WORKERS_SUBDOMAIN.workers.dev';
+const API=['localhost','127.0.0.1'].includes(location.hostname)?'http://localhost:8787':'https://wol-api.crimson-cake-b5f4.workers.dev';
 const API_ON=!API.includes('WORKERS_SUBDOMAIN');
 let ME=null,PEND=0,LB={by:'points',data:null};
 const tok=()=>S.token||'';
