@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:dark;
 --bg:light-dark(#f2f4f5,#232527);
 --panel:light-dark(#ffffff,#2c2e30);
 --thumb:light-dark(#e3e5e7,#393b3d);
@@ -30,6 +30,10 @@
 --blue:#335fff;--green:#00b06f;--red:#e2231a;--gold:#f6b702}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
+/* no text selection, image dragging or long-press menus anywhere, except in text fields */
+body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+input,textarea,.code span{user-select:text;-webkit-user-select:text}
+img{-webkit-user-drag:none;user-drag:none}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font:17px/1.45 "Source Sans 3","Builder Sans","Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
 button{font:inherit;cursor:pointer;color:inherit}
@@ -71,11 +75,51 @@ header{background:var(--nav);border-bottom:1px solid var(--line);position:sticky
 .tk .up{color:var(--green)}.tk .dn{color:var(--red)}
 @keyframes tk{to{transform:translateX(-50%)}}
 
-/* tabs */
-.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin-bottom:22px}
-.tabs a{flex:none;color:var(--mute);text-decoration:none;font-weight:700;font-size:17px;padding:14px 14px 12px;border-bottom:3px solid transparent;min-height:48px;display:flex;align-items:center;gap:6px}
-.tabs a:hover{color:var(--head)}
-.tabs a[aria-current=page]{color:var(--head);border-bottom-color:var(--head)}
+/* bar under the header on game pages: back home + where you are */
+.crumb{display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.crumb a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:8px;background:var(--thumb);color:var(--head);text-decoration:none;font-weight:800;font-size:15px}
+.crumb a:hover{filter:brightness(1.08)}
+.crumb b{font-size:clamp(20px,2.4vw,24px);color:var(--head)}
+.crumb .sp{flex:1}
+/* home */
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,30px);align-items:center;padding:clamp(18px,3vw,32px);border-radius:14px;background:linear-gradient(120deg,color-mix(in srgb,var(--green) 22%,var(--panel)),var(--panel) 60%);box-shadow:0 1px 3px #0000001a}
+.hero .lmark{width:clamp(76px,10vw,120px);height:auto}
+.hero h1{margin:0;font-size:clamp(34px,5vw,56px);line-height:1;color:var(--head);font-weight:900;letter-spacing:-.02em}.hero h1 span{color:var(--green)}
+.hero p{margin:8px 0 0;color:var(--mute);font-size:clamp(16px,1.6vw,19px);max-width:640px}
+.hero .row .b{width:auto;padding:0 22px}
+@media(max-width:560px){.hero{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center}.hero .row{justify-content:center}}
+.hh{margin:30px 0 12px;font-size:22px;color:var(--head)}
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.mode{display:grid;grid-template-rows:auto 1fr;background:var(--panel);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 1px 3px #0000001a;transition:transform .12s,box-shadow .12s}
+.mode:hover{transform:translateY(-3px);box-shadow:0 8px 20px #0003}
+.mode .art{position:relative;aspect-ratio:16/9;background:var(--thumb);display:flex;align-items:center;justify-content:center;gap:4%;overflow:hidden}
+.mode .art img{height:78%;width:auto;max-width:46%;object-fit:contain;filter:drop-shadow(0 4px 8px #0005)}
+.mode .art.full img{height:100%;width:100%;max-width:none;object-fit:cover;filter:none}
+.mode .art .vs{font-weight:900;font-size:22px;color:var(--head)}
+.mode .art .tag{position:absolute;left:10px;top:10px;background:var(--red);color:#fff;font-weight:900;font-size:12px;border-radius:5px;padding:3px 7px;letter-spacing:.04em}
+.mode .tx{padding:12px 14px 14px}.mode b{display:block;font-size:19px;color:var(--head)}.mode span{color:var(--mute);font-size:15px}
+.mode.hot{outline:2px solid var(--gold)}
+@media(max-width:560px){.modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mode .tx{padding:9px 10px 11px}.mode b{font-size:16px}.mode span{font-size:13px}}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;margin-top:14px}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.hcard h3{margin:0 0 4px;color:var(--head);font-size:20px}
+.hcard>p{margin:0 0 12px;color:var(--mute)}
+.news{margin-top:14px;border-left:4px solid var(--gold)}
+.news .ni{padding:8px 0;border-top:1px solid var(--line)}.news .ni:first-of-type{border-top:0}
+.news small{color:var(--mute);font-weight:700}
+.vopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:480px){.vopts{grid-template-columns:minmax(0,1fr)}}
+.vopt{position:relative;display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;align-items:center;text-align:left;border:2px solid transparent;background:var(--thumb);border-radius:10px;padding:8px;overflow:hidden}
+.vopt img{width:54px;height:54px;border-radius:8px;object-fit:cover}
+.vopt .vn{font-weight:800;color:var(--head);line-height:1.15;z-index:1}.vopt .vn small{display:block;color:var(--mute);font-weight:600}
+.vopt.mine{border-color:var(--green)}
+.vopt .vp{position:absolute;inset:auto 0 0 0;height:4px;background:var(--line)}.vopt .vp i{display:block;height:100%;background:var(--green)}
+.vopt .pc{position:absolute;right:10px;top:8px;font-weight:900;color:var(--head);font-size:15px}
+.win{display:flex;align-items:center;gap:10px;margin-top:12px;color:var(--mute)}.win img{width:34px;height:34px;border-radius:6px}
+/* ranked */
+.rk{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.rkhud{display:flex;align-items:center;gap:14px}.rkhud .hearts{margin:0}
+.rules{text-align:left;margin:0 auto;padding-left:22px;color:var(--ink);display:grid;gap:6px;max-width:560px}
 .new{background:var(--red);color:#fff;font-size:11px;font-weight:900;border-radius:4px;padding:1px 5px;letter-spacing:.03em}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}
 
@@ -278,10 +322,9 @@ footer a{color:var(--head)}
 <header class="band">
  <div class="wrap">
   <div class="bar">
-   <a class="logo" href="#over-under" aria-label="RoLimiteds"><svg class="lmark" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="6" width="52" height="52" rx="13" fill="#00b06f" transform="rotate(-7 32 32)"/><path d="M22 48V16h12a9 9 0 0 1 2 17.8L44 48h-8l-7-13h-1v13z M28 22v8h5a4 4 0 0 0 0-8z" fill="#fff" fill-rule="evenodd"/><path d="M41 13h7v7" stroke="#f6b702" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="word"><span class="ro">Ro</span>Limiteds</span><small data-i="tag">Limited value game</small></a>
+   <a class="logo" href="/" aria-label="RoLimiteds"><svg class="lmark" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="6" width="52" height="52" rx="13" fill="#00b06f" transform="rotate(-7 32 32)"/><path d="M22 48V16h12a9 9 0 0 1 2 17.8L44 48h-8l-7-13h-1v13z M28 22v8h5a4 4 0 0 0 0-8z" fill="#fff" fill-rule="evenodd"/><path d="M41 13h7v7" stroke="#f6b702" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="word"><span class="ro">Ro</span>Limiteds</span><small data-i="tag">Limited value game</small></a>
    <div class="sp"></div>
    <span class="chip" id="totC"><span data-i="pts">Points</span><svg class="rbx"><use href="#rbx"/></svg><b id="tot">0</b></span>
-   <span class="chip"><span data-i="bestAll">Best streak</span><b id="bestAll">0</b></span>
    <button class="acct" id="acct"></button>
    <button class="ib" id="snd" aria-label="Sound"></button>
    <div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="tr">TR</button></div>
@@ -292,15 +335,10 @@ footer a{color:var(--head)}
 </header>
 
 <main class="band"><div class="wrap">
- <nav class="tabs" aria-label="Modes">
-  <a href="#over-under" data-i="n1">Over or under</a>
-  <a href="#which" data-i="n2">Worth more</a>
-  <a href="#trade"><span data-i="n3">W or L trade</span><span class="new">NEW</span></a>
-  <a href="#daily"><span data-i="n4">Daily challenge</span><i class="dot" id="dailyDot" hidden></i></a>
-  <a href="#og" data-i="n6">How OG are you?</a>
-  <a href="#games" data-i="n5">Game quiz</a>
-  <a href="#leaderboard" data-i="n8">Leaderboard</a>
- </nav>
+ <nav class="crumb" id="crumb" hidden><a href="/" data-i="back">← Home</a><b id="crumbT"></b><span class="sp"></span><a href="/leaderboard" id="crumbLb" data-i="n8">Leaderboard</a></nav>
+
+<section class="view" id="v-home"><div id="homeBox"></div></section>
+<section class="view" id="v-ranked"><div class="card quiz rk" id="rkBox"></div></section>
 
 <section class="view" id="v-over-under">
  <div class="seg" role="group" aria-label="Difficulty" id="diff">
@@ -356,7 +394,7 @@ footer a{color:var(--head)}
 
 </div></main>
 
-<dialog id="dlg"><div id="dlgBody"></div></dialog>
+<i id="dailyDot" hidden></i><dialog id="dlg"><div id="dlgBody"></div></dialog>
 
 <footer class="band"><div class="wrap">
  <div>
@@ -396,7 +434,7 @@ en:{tag:'Limited value game',pts:'Points',bestAll:'Best streak',n1:'Over or unde
  src:t=>`Values, RAP and demand from <a href="https://www.rolimons.com/items">Rolimons</a>, refreshed every hour (last update ${t}). Pictures, games and item details from Roblox.`,
  f2:'Fan-made. Not affiliated with Roblox Corporation or Rolimons.',loading:'Loading…',fail:'Couldn\'t load the data. Try refreshing.',join:'Join our Discord',
  soundOn:'Sound on',soundOff:'Sound off',dem:['No demand','Terrible','Low','Normal','High','Amazing'],tr:['Lowering','Unstable','Stable','Raising','Fluctuating'],
- gqT:'Game quiz',gqI:'Endless questions about Roblox games: pictures, creators, visits, players online right now.',
+ gqT:'Game quiz',gqI:'Endless questions about well-known Roblox games: pictures, creators, release years and descriptions.',
  tqT:'Limited quiz',tqI:'Endless questions about limiteds: acronyms, release years, Limited U stock, demand, favorites.',
  ogT:'How OG are you?',ogI:'10 random rounds about old games, old limiteds and old Roblox. Every run is different.',ogStart:'Start the test',ogSee:'See my rank →',ogAgain:'Take it again',ogNext:'Next round →',
  ogScore:(s,m)=>`${s} of ${m} points`,ranks:[['Fresh account','You just got here, huh?'],['Bacon Hair','You know a few names.'],['Regular','You\'ve been around a while.'],['Veteran','You remember the good old days.'],['True OG','You probably still had Tix.']],
@@ -421,7 +459,15 @@ en:{tag:'Limited value game',pts:'Points',bestAll:'Best streak',n1:'Over or unde
  cWhy:'This proves the account is yours. You can delete the costume afterwards.',cCheck:'Check',cNo:'Couldn\'t find a costume with that name yet. Wait a few seconds after saving and try again.',
  cBack:'← Different account',copy:'Copy',copied:'Copied',me:'Your profile',inv:'Inventory value',rap:'Inventory RAP',lbPts:'Points',lbVal:'Inventory value',lbOg:'OG score',
  priv:'Inventory is private',logout:'Disconnect',close:'Close',lbT:'Leaderboard',lbI:'Connect your Roblox account to show up here.',lbEmpty:'No one here yet. Be the first!',
- rankOf:(r,n)=>`#${r} of ${n}`,lbOff:'The leaderboard isn\'t online yet.'},
+ rankOf:(r,n)=>`#${r} of ${n}`,lbOff:'The leaderboard isn\'t online yet.',
+ n0:'Home',back:'← Home',n9:'Ranked',rkT:'Ranked',rkI:'The only mode that counts for the leaderboard. The server picks the limiteds and runs the clock, so every score is real.',
+ rkRules:['10 seconds per limited: is the real value over or under the number?','3 lives. A wrong answer, running out of time or leaving the page costs a life.','10 points per right answer, up to 5 more for answering fast.','The number gets closer to the real value the longer you last.','The board resets every Monday.'],
+ rkStart:'Start ranked run',rkNeed:'Connect your Roblox account to play ranked. It takes a minute.',rkScore:'Score',rkLeft:'You left the page, so that one counts as wrong.',
+ rkWas:v=>`Value: ${v} R$`,rkEnd:'Run over',rkWeek:'Best this week',rkAll:'All-time best',rkRank:(r,n)=>`#${r} of ${n} this week`,rkAgain:'Play again',rkBoard:'See the leaderboard',
+ rkErr:'Couldn\'t reach the server. Check your connection and try again.',rkLate:'Too slow!',lbWeek:'This week · Ranked',lbReset:t=>`Resets in ${t}`,lbPlay:'Play ranked',lbNone:'No ranked runs this week yet. Be the first!',
+ hTag:'Guess limited values, call trades and prove you\'re OG. Real Rolimons values, updated every hour.',hNews:'News',hVote:'Game of the day',hVoteQ:'Which classic is the best? Vote for today\'s pick.',hVoted:'Thanks for voting! You can change your vote until the day ends (UTC).',
+ hWin:(n,v)=>`Yesterday's winner: <b>${n}</b> · ${v} votes`,hModes:'Modes',hTop:'Top this week',hVotes:n=>`${n} vote${n===1?'':'s'}`,
+ hm:{ranked:'Race for the weekly leaderboard. 10 seconds a question.','over-under':'Is the value over or under the number?',which:'Pick the more valuable limited.',trade:'Is the trade a W or an L?',daily:'10 questions, the same for everyone. One try a day.',og:'Old games, old limiteds, old Roblox.',games:'Endless questions about well-known games.'}},
 tr:{tag:'Limited value oyunu',pts:'Puan',bestAll:'En iyi seri',n1:'Üstü mü altı mı',n2:'Hangisi değerli',n3:'W mi L mi trade',n4:'Günlük görev',n5:'Oyun bilgisi',n6:'Ne kadar OG\'sin?',n7:'Limited bilgisi',
  d1:'Kolay',d2:'Orta',d3:'Zor',d4:'Uzman',d4s:'isim yok',uq1:'Trade chat\'te denen',value:'Value',demand:'Talep',
  askV:'Gerçek <u>value</u> bunun üstünde mi, altında mı?',askR:'Bunun Rolimons value\'su yok. <u>RAP</u>\'i bunun üstünde mi, altında mı?',
@@ -437,7 +483,7 @@ tr:{tag:'Limited value oyunu',pts:'Puan',bestAll:'En iyi seri',n1:'Üstü mü al
  src:t=>`Value, RAP ve talep <a href="https://www.rolimons.com/items">Rolimons</a>'tan, saatte bir yenileniyor (son güncelleme ${t}). Resimler, oyunlar ve eşya bilgileri Roblox'tan.`,
  f2:'Hayran yapımı. Roblox Corporation ya da Rolimons ile bağlantısı yok.',loading:'Yükleniyor…',fail:'Veri yüklenemedi. Sayfayı yenile.',join:'Discord sunucumuza katıl',
  soundOn:'Ses açık',soundOff:'Ses kapalı',dem:['Talep yok','Berbat','Düşük','Normal','Yüksek','Muhteşem'],tr:['Düşüyor','Dengesiz','Sabit','Yükseliyor','Dalgalı'],
- gqT:'Oyun bilgisi',gqI:'Roblox oyunları hakkında bitmeyen sorular: resimler, yapımcılar, ziyaretler, şu an oynayanlar.',
+ gqT:'Oyun bilgisi',gqI:'Bilinen Roblox oyunları hakkında bitmeyen sorular: resimler, yapımcılar, çıkış yılları ve açıklamalar.',
  tqT:'Limited bilgisi',tqI:'Limited\'lar hakkında bitmeyen sorular: kısaltmalar, çıkış yılları, Limited U stokları, talep, favoriler.',
  ogT:'Ne kadar OG\'sin?',ogI:'Eski oyunlar, eski limited\'lar ve eski Roblox hakkında 10 rastgele tur. Her seferinde farklı.',ogStart:'Teste başla',ogSee:'Rütbemi göster →',ogAgain:'Yeniden çöz',ogNext:'Sıradaki tur →',
  ogScore:(s,m)=>`${m} puandan ${s} puan`,ranks:[['Yeni hesap','Daha yeni gelmişsin galiba.'],['Bacon Hair','Birkaç isim biliyorsun.'],['Müdavim','Epeydir buralardasın.'],['Veteran','Eski güzel günleri hatırlıyorsun.'],['Gerçek OG','Muhtemelen hâlâ Tix\'in vardı.']],
@@ -461,7 +507,15 @@ tr:{tag:'Limited value oyunu',pts:'Puan',bestAll:'En iyi seri',n1:'Üstü mü al
  cWhy:'Bu, hesabın sana ait olduğunu kanıtlar. Sonra kostümü silebilirsin.',cCheck:'Kontrol et',cNo:'Bu isimde bir kostüm bulamadık. Kaydettikten sonra birkaç saniye bekleyip tekrar dene.',
  cBack:'← Başka hesap',copy:'Kopyala',copied:'Kopyalandı',me:'Profilin',inv:'Envanter value',rap:'Envanter RAP',lbPts:'Puan',lbVal:'Envanter value',lbOg:'OG skoru',
  priv:'Envanter gizli',logout:'Bağlantıyı kes',close:'Kapat',lbT:'Lider tablosu',lbI:'Burada görünmek için Roblox hesabını bağla.',lbEmpty:'Henüz kimse yok. İlk sen ol!',
- rankOf:(r,n)=>`${n} kişiden #${r}`,lbOff:'Lider tablosu henüz açık değil.'}
+ rankOf:(r,n)=>`${n} kişiden #${r}`,lbOff:'Lider tablosu henüz açık değil.',
+ n0:'Ana sayfa',back:'← Ana sayfa',n9:'Yarış',rkT:'Yarış modu',rkI:'Lider tablosuna sayılan tek mod. Limited\'ları sunucu seçiyor ve süreyi sunucu tutuyor, yani her skor gerçek.',
+ rkRules:['Her limited için 10 saniye: gerçek value sayının üstünde mi altında mı?','3 canın var. Yanlış cevap, süre bitmesi ya da sayfadan çıkmak 1 can götürür.','Her doğru cevap 10 puan, hızlı cevaba 5 puana kadar bonus.','Dayandıkça sayı gerçek value\'ya yaklaşır, zorlaşır.','Tablo her pazartesi sıfırlanır.'],
+ rkStart:'Yarışa başla',rkNeed:'Yarış modu için Roblox hesabını bağla. Bir dakika sürer.',rkScore:'Skor',rkLeft:'Sayfadan çıktın, o soru yanlış sayıldı.',
+ rkWas:v=>`Value: ${v} R$`,rkEnd:'Yarış bitti',rkWeek:'Bu haftaki en iyin',rkAll:'Tüm zamanların en iyisi',rkRank:(r,n)=>`Bu hafta ${n} kişiden #${r}`,rkAgain:'Tekrar oyna',rkBoard:'Lider tablosuna bak',
+ rkErr:'Sunucuya ulaşılamadı. Bağlantını kontrol edip tekrar dene.',rkLate:'Çok yavaş!',lbWeek:'Bu hafta · Yarış',lbReset:t=>`${t} sonra sıfırlanır`,lbPlay:'Yarışa gir',lbNone:'Bu hafta henüz yarışan yok. İlk sen ol!',
+ hTag:'Limited value\'larını tahmin et, trade\'lere W mi L mi de, ne kadar OG olduğunu göster. Gerçek Rolimons value\'ları, saatte bir güncelleniyor.',hNews:'Duyurular',hVote:'Günün oyunu',hVoteQ:'Hangi klasik en iyisi? Bugünün seçimine oy ver.',hVoted:'Oy verdiğin için sağ ol! Gün bitene kadar (UTC) oyunu değiştirebilirsin.',
+ hWin:(n,v)=>`Dünün kazananı: <b>${n}</b> · ${v} oy`,hModes:'Modlar',hTop:'Bu haftanın en iyileri',hVotes:n=>`${n} oy`,
+ hm:{ranked:'Haftalık lider tablosu için yarış. Soru başına 10 saniye.','over-under':'Value sayının üstünde mi altında mı?',which:'Daha değerli limited\'ı seç.',trade:'Trade W mi L mi?',daily:'10 soru, herkese aynı. Günde tek hak.',og:'Eski oyunlar, eski limited\'lar, eski Roblox.',games:'Bilinen oyunlar hakkında bitmeyen sorular.'}}
 };
 
 let store={};
@@ -472,8 +526,8 @@ const loc=()=>S.lang==='tr'?'tr-TR':'en-US';
 const fmt=n=>Math.round(n).toLocaleString(loc());
 const compact=v=>new Intl.NumberFormat(loc(),{notation:'compact',maximumFractionDigits:1}).format(v);
 const dem=d=>L().dem[d+1]||'—';const trn=t=>t>=0?L().tr[t]||'':'';
-const save=()=>{try{localStorage.setItem('wol',JSON.stringify(S))}catch(e){};$('#tot').textContent=fmt(S.tot);$('#bestAll').textContent=Math.max(S.ua,S.hg,S.tr)};
-const addPts=n=>{S.tot+=n;save();window.queuePts?.(n);const c=$('#totC');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')};
+const save=()=>{try{localStorage.setItem('wol',JSON.stringify(S))}catch(e){};$('#tot').textContent=fmt(S.tot)};
+const addPts=n=>{S.tot+=n;save();const c=$('#totC');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')};
 
 /* ---------- sound: made in the browser ---------- */
 let AC=null,NOISE=null;
@@ -526,15 +580,26 @@ function applyLang(){
  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===S.lang));
  sndIcon();srcLine();save();
 }
-document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{if(S.lang===b.dataset.l)return;S.lang=b.dataset.l;play('click');applyLang();acctRender();lbRender();if(I.length){ticker();uaRender();hgRender();trRender();QZ.forEach(q=>q.render())}});
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{if(S.lang===b.dataset.l)return;S.lang=b.dataset.l;play('click');applyLang();route();acctRender();lbRender();rkRender();homeRender();if(I.length){ticker();uaRender();hgRender();trRender();QZ.forEach(q=>q.render())}});
 
 /* ---------- routing ---------- */
-const views=['over-under','which','trade','daily','og','games','leaderboard'];
-let cur='over-under';
-const route=()=>{let h=location.hash.slice(1);if(!views.includes(h))h='over-under';cur=h;
+// every mode has its own address: rolimiteds.pro/over-under, /ranked, ...
+const PATHS={home:'',ranked:'ranked','over-under':'over-under',which:'worth-more',trade:'trade',daily:'daily',og:'og',games:'game-quiz',leaderboard:'leaderboard'};
+const views=Object.keys(PATHS),BYPATH=Object.fromEntries(views.map(v=>[PATHS[v],v]));
+const NAMES=t=>({home:t.n0,ranked:t.n9,'over-under':t.n1,which:t.n2,trade:t.n3,daily:t.n4,og:t.n6,games:t.n5,leaderboard:t.n8});
+let cur='';
+const viewFromUrl=()=>{const h=location.hash.slice(1);if(views.includes(h))return h;const p=location.pathname.replace(/^\/+|\/+$/g,'').split('/').pop();return BYPATH[p]||'home'};
+const route=()=>{const h=viewFromUrl();
+ if(location.hash&&views.includes(location.hash.slice(1)))history.replaceState(null,'','/'+PATHS[h]);
+ if(cur==='ranked'&&h!=='ranked')rkLeave();const changed=cur&&cur!==h;cur=h;
  views.forEach(v=>$('#v-'+v).classList.toggle('on',v===h));
- document.querySelectorAll('.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})};
-addEventListener('hashchange',()=>{route();play('click')});
+ $('#crumb').hidden=h==='home';$('#crumbT').textContent=NAMES(L())[h];$('#crumbLb').hidden=h==='leaderboard';
+ const n=NAMES(L())[h];document.title=h==='home'?'RoLimiteds':n+' · RoLimiteds';
+ if(changed){scrollTo(0,0);onView?.(h)}};
+const go=path=>{if(location.pathname!==path){history.pushState(null,'',path);route();play('click')}};
+addEventListener('popstate',route);addEventListener('hashchange',route);
+// links inside the site change the page without reloading it
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="/"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||a.target)return;e.preventDefault();go(a.getAttribute('href'))});
 
 function ticker(){
  const top=IV.slice().sort((a,b)=>b.v-a.v).slice(0,20);
@@ -676,12 +741,8 @@ const GEN={
   return t=>({q:t.qOlder,tiles:1,opts:p.map(x=>({t:x.n,i:x.i,sub:String(x.y)})),a,ex:t.exYear(p[a].n,p[a].y)})},
  iU(){const it=R()<.5?rnd(IU):rnd(IY.filter(x=>!x.u));
   return t=>({q:t.qU(it.n),pic:it.i,opts:[{t:t.lim},{t:t.limU}],a:it.u?1:0,ex:(it.u?t.exU:t.exL)+(it.u&&it.q?' '+t.exStock(it.n,fmt(it.q)):''),link:itemLink(it)})},
- iStock(){const it=rnd(IU.filter(x=>x.q>=10));const o=magOpts(it.q);
-  return t=>({q:t.qStock(it.n),pic:it.i,opts:o.map(x=>({t:fmt(x)})),a:o.indexOf(it.q),ex:t.exStock(it.n,fmt(it.q)),link:itemLink(it)})},
  iDem(){const p=two(I.filter(x=>x.d>=0),(a,b)=>Math.abs(a.d-b.d)>=2);if(!p)return null;const a=p[0].d>p[1].d?0:1;
   return t=>({q:t.qDem,tiles:1,opts:p.map(x=>({t:x.n,i:x.i,sub:dem(x.d)})),a})},
- iFav(){const p=two(I.filter(x=>x.f>0),(a,b)=>Math.max(a.f,b.f)/Math.min(a.f,b.f)>1.4);if(!p)return null;const a=p[0].f>p[1].f?0:1;
-  return t=>({q:t.qFav,tiles:1,opts:p.map(x=>({t:x.n,i:x.i,sub:compact(x.f)})),a,ex:t.exFav(p[a].n,fmt(p[a].f))})},
  iType(){const it=rnd(I.filter(x=>TYPES[x.ty]));const ks=shuf([it.ty,...sample(Object.keys(TYPES).map(Number).filter(k=>k!==it.ty),3)]);
   return t=>({q:t.qType(it.n),pic:it.i,opts:ks.map(k=>({t:TYPES[k][S.lang==='tr'?1:0]})),a:ks.indexOf(it.ty),link:itemLink(it)})},
  iTop(){const it=rnd(IV.filter(x=>x.v>5e4));const o=four(IV.filter(x=>x.v<it.v*.85&&x.v>it.v*.2),it);if(!o)return null;
@@ -690,8 +751,6 @@ const GEN={
   return t=>({q:t.qRap,tiles:1,opts:p.map(x=>({t:x.n,i:x.i,sub:fmt(x.r)+' R$'})),a})},
  iClose(){const it=rnd(IV);const o=magOpts(niceN(it.v));const a=o.indexOf(niceN(it.v));
   return t=>({q:t.qClose(it.n),pic:it.i,opts:o.map(x=>({t:fmt(x)+' R$'})),a,ex:t.exVal(it.n,fmt(it.v)),link:itemLink(it)})},
- iRare(){const rare=I.filter(x=>x.x);if(rare.length<5)return null;const it=rnd(rare);const o=shuf([it,...sample(IV.filter(x=>!x.x),3)]);
-  return t=>({q:t.qRare,opts:o.map(x=>({t:x.n,i:x.i})),a:o.indexOf(it),link:itemLink(it)})},
  // games
  gPic(pool=G){const g=rnd(pool);const o=four(pool,g,x=>x.n);if(!o)return null;const fx=25+R()*50,fy=25+R()*50;
   return t=>({q:t.qPic,pic:g.i,zoom:1,fx,fy,opts:o.map(x=>({t:x.n})),a:o.indexOf(g),pts:3,ex:t.made(g.y,g.c,compact(g.v)),link:gameLink(g)})},
@@ -704,25 +763,16 @@ const GEN={
   return t=>({q:t.qMaker(g.n),pic:g.i,opts:o.map(x=>({t:x.c})),a:o.indexOf(g),ex:t.made(g.y,g.c,compact(g.v)),link:gameLink(g)})},
  gVisits(pool=G){const p=two(pool,(a,b)=>Math.max(a.v,b.v)/Math.min(a.v,b.v)>1.5);if(!p)return null;const a=p[0].v>p[1].v?0:1;
   return t=>({q:t.qVisits,tiles:1,opts:p.map(x=>({t:x.n,i:x.i,sub:compact(x.v)+' '+t.visits})),a})},
- gNow(pool=G){const p=two(pool.filter(x=>x.pl>=50),(a,b)=>Math.max(a.pl,b.pl)/Math.min(a.pl,b.pl)>1.6);if(!p)return null;const a=p[0].pl>p[1].pl?0:1;
-  return t=>({q:t.qNow,tiles:1,opts:p.map(x=>({t:x.n,i:x.i,sub:fmt(x.pl)+' '+t.now})),a})},
  gOlder(pool=G){const p=two(pool,(a,b)=>a.y!==b.y);if(!p)return null;const a=p[0].y<p[1].y?0:1;
   return t=>({q:t.qGOld,tiles:1,opts:p.map(x=>({t:x.n,i:x.i,sub:String(x.y)})),a})},
  gYear(pool=G){const g=rnd(pool);const o=yearOpts(g.y);
   return t=>({q:t.qGYear(g.n),pic:g.i,opts:o.map(x=>({t:String(x)})),a:o.indexOf(g.y),ex:t.made(g.y,g.c,compact(g.v)),link:gameLink(g)})},
- gMax(pool=G){const g=rnd(pool.filter(x=>x.mp>1));const o=four(G.filter(x=>x.mp>1),g,x=>x.mp);if(!o)return null;
-  return t=>({q:t.qMax(g.n),pic:g.i,opts:o.map(x=>({t:String(x.mp)})),a:o.indexOf(g),ex:t.exMax(g.n,g.mp),link:gameLink(g)})},
- gLike(pool=G){const p=two(pool.filter(x=>x.lk),(a,b)=>Math.abs(a.lk-b.lk)>=6);if(!p)return null;const a=p[0].lk>p[1].lk?0:1;
-  return t=>({q:t.qLike,tiles:1,opts:p.map(x=>({t:x.n,i:x.i,sub:'%'+x.lk+' '+t.likes})),a})},
- gVis(pool=G){const g=rnd(pool);const n=niceN(g.v);const o=magOpts(n);
-  return t=>({q:t.qGVis(g.n),pic:g.i,opts:o.map(x=>({t:compact(x)})),a:o.indexOf(n),ex:t.made(g.y,g.c,compact(g.v)),link:gameLink(g)})},
- gGenre(pool=G){const g=rnd(pool.filter(x=>x.g&&x.g!=='All'));const o=four(G.filter(x=>x.g&&x.g!=='All'),g,x=>x.g);if(!o)return null;
-  return t=>({q:t.qGenre(g.n),pic:g.i,opts:o.map(x=>({t:x.g})),a:o.indexOf(g),link:gameLink(g)})},
  fact(pool=QS){const f=rnd(pool);const o=shuf([0,1,2,3]);return t=>{const q=f[S.lang]||f.en;return {q:q[0],opts:o.map(i=>({t:q[1][i]})),a:o.indexOf(0),ex:q[2]}}}
 };
 // weighted lists of generators per mode
-const ITEM_GENS=[['acr',3],['acrN',2],['iYear',2],['iOlder',2],['iU',2],['iStock',2],['iDem',2],['iFav',2],['iType',1],['iTop',2],['iRap',1],['iClose',2],['iRare',1],['fact',2]];
-const GAME_GENS=[['gPic',4],['gDesc',2],['gMaker',2],['gVisits',2],['gNow',2],['gOlder',2],['gYear',2],['gMax',1],['gLike',1],['gVis',1],['gGenre',1]];
+// only things a real fan can know: no live player counts, server sizes, like ratios or favorite counts
+const ITEM_GENS=[['acr',3],['acrN',2],['iYear',2],['iOlder',2],['iU',2],['iDem',2],['iType',1],['iTop',2],['iRap',1],['iClose',2],['fact',2]];
+const GAME_GENS=[['gPic',4],['gDesc',2],['gMaker',2],['gVisits',1],['gOlder',2],['gYear',2]];
 function pickGen(list,args){const tot=list.reduce((s,x)=>s+x[1],0);
  for(let k=0;k<30;k++){let r=R()*tot,name;for(const [n,w] of list){r-=w;if(r<=0){name=n;break}}name=name||list[0][0];
   try{const f=GEN[name](...(args?.[name]||[]));if(f){f.g=name;return f}}catch(e){}}
@@ -837,8 +887,8 @@ const og=Quiz($('#ogIn'),{rounds:10,timer:20,
 og.lastLabel=t=>t.ogSee;
 og.onRender=()=>{const t=L();$('#ogH').textContent=t.ogT;$('#ogC').innerHTML=og.st.started&&!og.st.finished?`${t.pts} <b>${og.st.pts}</b>`:S.og!=null?`${t.best} <b>${S.og}%</b>`:'OG'};
 og.afterEnd=()=>{const st=og.st,t=L(),p=Math.round(st.pts/Math.max(1,st.max)*100);
- const b=$('#ogShare');if(b)b.onclick=async()=>{const txt=`RoLimiteds · ${t.ogT} ${p}% · ${t.ranks[tierOf(p)][0]}\n${st.res.map(x=>x?'🟩':'🟥').join('')}\n${location.origin+location.pathname}#og`;try{await navigator.clipboard.writeText(txt);b.textContent=t.copied;play('coin')}catch(e){prompt('',txt)}};
- if(st._saved)return;st._saved=1;if(S.og==null||p>S.og)S.og=p;save();acctOg(p);play(p>=70?'fanfare':'over')};
+ const b=$('#ogShare');if(b)b.onclick=async()=>{const txt=`RoLimiteds · ${t.ogT} ${p}% · ${t.ranks[tierOf(p)][0]}\n${st.res.map(x=>x?'🟩':'🟥').join('')}\n${location.origin}/og`;try{await navigator.clipboard.writeText(txt);b.textContent=t.copied;play('coin')}catch(e){prompt('',txt)}};
+ if(st._saved)return;st._saved=1;if(S.og==null||p>S.og)S.og=p;save();play(p>=70?'fanfare':'over')};
 og.onStart=()=>{og.st._saved=0};
 
 /* daily challenge: same 10 questions for everyone today */
@@ -866,23 +916,19 @@ function dailyEnd(t,d){
  return `<div class="rank pop"><span class="badge">${t.dNum(dayNum())}</span><div class="pc">${s}/10</div><div class="grid">${grid}</div><p class="lead">${t.dDone} ${t.dNext(`${h}h ${m}m`)}</p><button class="b go" id="dShare" style="max-width:420px;margin:0 auto">${t.dShare}</button></div>`;
 }
 function bindShare(){const b=$('#dShare');if(!b)return;b.onclick=async()=>{const d=S.daily,s=d.res.filter(Boolean).length;
- const txt=`RoLimiteds ${L().dNum(dayNum())}: ${s}/10\n${d.res.map(x=>x?'🟩':'🟥').join('')}\n${location.origin+location.pathname}#daily`;
+ const txt=`RoLimiteds ${L().dNum(dayNum())}: ${s}/10\n${d.res.map(x=>x?'🟩':'🟥').join('')}\n${location.origin}/daily`;
  try{await navigator.clipboard.writeText(txt);b.textContent=L().dCopied;play('coin')}catch(e){prompt('',txt)}}}
 const dailyDot=()=>{$('#dailyDot').hidden=S.daily.day===dayKey()&&S.daily.done};
 
 /* ---------- Roblox account + leaderboard (needs the API in /api, a Cloudflare Worker) ---------- */
 const API=['localhost','127.0.0.1'].includes(location.hostname)?'http://localhost:8787':'https://wol-api.crimson-cake-b5f4.workers.dev';
 const API_ON=!API.includes('WORKERS_SUBDOMAIN');
-let ME=null,PEND=0,LB={by:'points',data:null};
+let ME=null,LB={data:null};
 const tok=()=>S.token||'';
 async function api(path,body,{method}={}){
- const r=await fetch(API+path,{method:method||(body?'POST':'GET'),headers:{'content-type':'application/json',...(tok()?{authorization:'Bearer '+tok()}:{})},body:body?JSON.stringify(body):undefined,keepalive:!!body&&path==='/score'});
+ const r=await fetch(API+path,{cache:'no-store',method:method||(body?'POST':'GET'),headers:{'content-type':'application/json',...(tok()?{authorization:'Bearer '+tok()}:{})},body:body?JSON.stringify(body):undefined,keepalive:!!body&&path==='/ranked/answer'});
  const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||r.status),{code:j.error,status:r.status});return j;
 }
-window.queuePts=n=>{if(ME)PEND+=n};
-async function flushPts(){if(!ME||!PEND)return;const n=PEND;PEND=0;try{const r=await api('/score',{add:n});ME.points=r.points;acctRender()}catch(e){if(e.status===401)logout(true)}}
-setInterval(flushPts,15000);addEventListener('visibilitychange',()=>{if(document.hidden)flushPts()});
-const acctOg=p=>{if(ME)api('/og',{pct:p}).catch(()=>{})};
 function acctRender(){const b=$('#acct'),t=L();
  if(!API_ON){b.hidden=true;return}
  if(ME){b.className='acct on';b.innerHTML=`${ME.avatar?im(ME.avatar):''}<span>${esc(ME.display||ME.name)}</span>${ME.value!=null?`<small>${RBX}${compact(ME.value)}</small>`:''}`;b.title=t.me}
@@ -903,30 +949,124 @@ function openCode(p,err=''){const t=L();
   <p>${t.cWhy}</p><button class="b go" id="cv">${t.cCheck}</button><p class="err" id="ce">${esc(err)}</p><button class="b sec" id="cb">${t.cBack}</button>`);
  $('#cc').onclick=async()=>{try{await navigator.clipboard.writeText(p.words);$('#cc').textContent=t.copied}catch(e){}};
  $('#cb').onclick=()=>openConnect();
- $('#cv').onclick=async()=>{$('#cv').disabled=true;try{const r=await api('/link/verify',{id:p.id});S.token=r.token;save();ME=r.user;acctRender();play('cash');openMe();lbLoad()}
+ $('#cv').onclick=async()=>{$('#cv').disabled=true;try{const r=await api('/link/verify',{id:p.id});S.token=r.token;save();ME=r.user;acctRender();play('cash');openMe();lbLoad();rkRender();homeRender()}
   catch(e){$('#ce').textContent=e.code==='no_costume'?t.cNo:t.cErr;$('#cv').disabled=false;play('lose')}}}
-function openMe(){const t=L(),m=ME;
+function openMe(){const t=L(),m=ME,r=m.ranked||{};
  show(`<div class="who">${im(m.avatar)}<div><b>${esc(m.display)}</b><span>@${esc(m.name)} · <a href="https://www.roblox.com/users/${m.id}/profile" target="_blank" rel="noopener">Roblox</a> · <a href="https://www.rolimons.com/player/${m.id}" target="_blank" rel="noopener">Rolimons</a></span></div></div>
   <div class="kpis"><div class="kpi"><span>${t.inv}</span><b>${m.private?t.priv:m.value!=null?RBX+fmt(m.value):'—'}</b></div><div class="kpi"><span>${t.rap}</span><b>${m.private?'—':m.rap!=null?RBX+fmt(m.rap):'—'}</b></div>
-  <div class="kpi"><span>${t.lbPts}</span><b>${RBX}${fmt(m.points||0)}</b><small>${m.ranks?.points?t.rankOf(m.ranks.points,m.ranks.total):''}</small></div><div class="kpi"><span>${t.lbOg}</span><b>${m.og!=null?m.og+'%':'—'}</b></div></div>
+  <div class="kpi"><span>${t.rkWeek}</span><b>${r.week!=null?fmt(r.week):'—'}</b><small>${r.rank?t.rkRank(r.rank,r.total):''}</small></div><div class="kpi"><span>${t.rkAll}</span><b>${r.best!=null?fmt(r.best):'—'}</b></div></div>
   <button class="b sec" id="lo">${t.logout}</button>`);
  $('#lo').onclick=()=>{api('/logout',{}).catch(()=>{});logout()}}
-function logout(silent){ME=null;S.token='';save();acctRender();if(!silent)dlg.close();lbRender()}
-async function loadMe(){if(!API_ON||!tok())return;try{ME=await api('/me');acctRender()}catch(e){if(e.status===401)logout(true)}}
+function logout(silent){ME=null;S.token='';save();acctRender();if(!silent)dlg.close();lbRender();rkRender();homeRender()}
+async function loadMe(){if(!API_ON||!tok())return;try{ME=await api('/me');acctRender();rkRender();homeRender()}catch(e){if(e.status===401)logout(true)}}
+const dur=ms=>{ms=Math.max(0,ms);const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),tr=S.lang==='tr';
+ return d?`${d}${tr?'g':'d'} ${h}${tr?'sa':'h'}`:h?`${h}${tr?'sa':'h'} ${m}${tr?'dk':'m'}`:`${m}${tr?'dk':'m'}`};
+document.addEventListener('click',e=>{if(e.target.closest('[data-connect]')){play('click');openConnect()}});
 
-async function lbLoad(){if(!API_ON){lbRender();return}try{LB.data=await api('/board?by='+LB.by)}catch(e){LB.data={rows:[],err:1}}lbRender()}
-function lbRender(){const t=L(),box=$('#lbBox');
- const seg=`<div class="seg" role="group" id="lbSeg">${[['points',t.lbPts],['value',t.lbVal],['og',t.lbOg]].map(([k,n])=>`<button data-b="${k}" aria-pressed="${LB.by===k}">${n}</button>`).join('')}</div>`;
- let rows='';
- if(!API_ON)rows=`<p class="empty">${t.lbOff}</p>`;
- else if(!LB.data)rows=`<p class="empty">${t.loading}</p>`;
- else if(!LB.data.rows.length)rows=`<p class="empty">${LB.data.err?t.cErr:t.lbEmpty}</p>`;
- else rows=`<div class="lb">${LB.data.rows.map((r,i)=>`<a class="lbr${ME&&ME.id===r.id?' me':''}" href="https://www.roblox.com/users/${r.id}/profile" target="_blank" rel="noopener" style="text-decoration:none"><span class="rk">${i+1}</span>${im(r.avatar)}<span class="nm">${esc(r.display)}<small>@${esc(r.name)}</small></span><span class="sc">${LB.by==='og'?r.score+'%':RBX+fmt(r.score)}</span></a>`).join('')}</div>`;
- box.innerHTML=`<div class="qhead"><div><h2 class="t">${t.lbT}</h2><p class="lead" style="margin:0">${ME?'':t.lbI}</p></div>${API_ON&&!ME?`<button class="acct" id="lbC">${t.connect}</button>`:''}</div>${seg}${rows}`;
- box.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{play('click');LB.by=b.dataset.b;LB.data=null;lbRender();lbLoad()});
- const c=$('#lbC');if(c)c.onclick=()=>{play('click');openConnect()};
-}
-addEventListener('hashchange',()=>{if(location.hash==='#leaderboard'){flushPts().then(lbLoad)}});
+/* ---------- leaderboard: one board, this week's ranked runs ---------- */
+async function lbLoad(){if(!API_ON){lbRender();return}try{LB.data=await api('/board')}catch(e){LB.data={rows:[],err:1}}lbRender();homeRender()}
+const lbRows=(rows,n)=>`<div class="lb">${rows.slice(0,n).map((r,i)=>`<a class="lbr${ME&&ME.id===r.id?' me':''}" href="https://www.roblox.com/users/${r.id}/profile" target="_blank" rel="noopener" style="text-decoration:none"><span class="rk">${i+1}</span>${im(r.avatar)}<span class="nm">${esc(r.display)}<small>@${esc(r.name)}</small></span><span class="sc">${fmt(r.score)}</span></a>`).join('')}</div>`;
+function lbBody(t,n){const d=LB.data;
+ if(!API_ON)return `<p class="empty">${t.lbOff}</p>`;if(!d)return `<p class="empty">${t.loading}</p>`;
+ if(!d.rows.length)return `<p class="empty">${d.err?t.cErr:t.lbNone}</p>`;return lbRows(d.rows,n)}
+function lbRender(){const t=L(),box=$('#lbBox'),d=LB.data;
+ box.innerHTML=`<div class="qhead"><div><h2 class="t">${t.lbT}</h2><p class="lead" style="margin:0">${t.lbWeek}${d?.ends?' · '+t.lbReset(dur(d.ends-Date.now())):''}</p></div><a class="b go" href="/ranked" style="width:auto;text-decoration:none">${t.lbPlay}</a></div>${lbBody(t,100)}`}
+
+/* ---------- ranked: the server picks the item and keeps the clock ---------- */
+const RK={st:'idle',run:null,q:null,score:0,lives:3,n:0,last:null,end:null,busy:false,tmr:0,err:''};
+function rkTimer(){clearTimeout(RK.tmr);const q=RK.q;if(!q)return;const bar=$('#rkTm');
+ if(bar){bar.style.transition='none';bar.style.transform='scaleX(1)';requestAnimationFrame(()=>requestAnimationFrame(()=>{bar.style.transition=`transform ${q.ms/1000}s linear`;bar.style.transform='scaleX(0)'}))}
+ RK.tmr=setTimeout(()=>rkAnswer(-1),q.ms)}
+function rkRender(){const t=L(),box=$('#rkBox');if(!box)return;
+ const hearts=`<span class="hearts">${[0,1,2].map(i=>`<i class="${i<RK.lives?'':'off'}"></i>`).join('')}</span>`;
+ const last=RK.last?`<div class="res ${RK.last.ok?'ok':'no'}"><h3><span class="wl">${RK.last.ok?'W':'L'}</span>${esc(RK.last.n)}${RK.last.ok?` <span class="val">+${RK.last.gained}</span>`:''}</h3><p>${RK.last.left?t.rkLeft+' ':RK.last.late?t.rkLate+' ':''}${t.rkWas(fmt(RK.last.value))} · ${t.uq1}: ${fmt(RK.last.line)}</p></div>`:'';
+ if(RK.st==='play'&&RK.q){const q=RK.q;
+  box.innerHTML=`<div class="qhead"><div class="rkhud"><span class="cnt">${t.rkScore} <b>${fmt(RK.score)}</b></span>${hearts}</div><span class="cnt">#${RK.n+1}</span></div>
+  <div class="timer"><i id="rkTm"></i></div>
+  <div class="item" style="margin-top:12px"><div class="thumb">${im(q.i,q.n)}${ltag(q)}</div><div>
+   <div class="iname">${esc(q.n)}</div><p class="by">${q.a?`<b>${esc(q.a)}</b>`:''}${q.y?(q.a?' · ':'')+q.y:''}&nbsp;</p>
+   <div class="rows"><div class="r"><span>${t.uq1}</span><div class="price">${RBX}${fmt(q.line)}</div></div></div>
+   <p class="ask">${t.askV}</p>
+   <div class="btns"><button class="b up" data-rkp="1"${RK.busy?' disabled':''}>▲ ${t.over}</button><button class="b down" data-rkp="0"${RK.busy?' disabled':''}>▼ ${t.under}</button></div>
+   ${last}</div></div>`;
+  return}
+ if(RK.st==='end'){const i=RK.end||{};
+  box.innerHTML=`<div class="rcard pop"><div class="tier t4">${fmt(RK.score)}</div><h3>${t.rkEnd}</h3><p class="lead" style="margin:0">${i.rank?t.rkRank(i.rank,i.total):''}</p></div>
+  <div class="kpis" style="max-width:520px;margin:16px auto 0"><div class="kpi"><span>${t.rkWeek}</span><b>${i.week!=null?fmt(i.week):'—'}</b></div><div class="kpi"><span>${t.rkAll}</span><b>${i.best!=null?fmt(i.best):'—'}</b></div></div>
+  <div style="max-width:520px;margin:0 auto">${last}</div>
+  <div class="row" style="max-width:520px;margin:14px auto 0"><button class="b go" data-rkgo>${t.rkAgain}</button><a class="b sec" href="/leaderboard" style="text-decoration:none">${t.rkBoard}</a></div>`;
+  return}
+ const r=ME?.ranked;
+ box.innerHTML=`<div class="intro"><h2>${t.rkT}</h2><p>${t.rkI}</p><ol class="rules">${t.rkRules.map(x=>`<li>${x}</li>`).join('')}</ol>
+  ${r&&r.week!=null?`<p>${t.rkWeek}: <b>${fmt(r.week)}</b>${r.rank?' · '+t.rkRank(r.rank,r.total):''}</p>`:''}
+  ${!API_ON?`<p>${t.lbOff}</p>`:ME?`<button class="b go" data-rkgo style="max-width:420px;justify-self:center"${RK.busy?' disabled':''}>${t.rkStart}</button>`:`<p><b>${t.rkNeed}</b></p><button class="acct" data-connect style="justify-self:center;min-height:46px;font-size:17px">${t.connect}</button>`}
+  ${RK.err?`<p class="err">${RK.err}</p>`:''}</div>`}
+async function rkStart(){if(RK.busy||!ME)return;RK.busy=true;RK.err='';play('click');rkRender();
+ try{const r=await api('/ranked/start',{});Object.assign(RK,{st:'play',run:r.run,q:r.q,score:0,lives:r.lives,n:0,last:null,end:null});ME.ranked=r.info}
+ catch(e){RK.st='idle';RK.err=e.status===401?'':L().rkErr;if(e.status===401)logout(true)}
+ RK.busy=false;rkRender();if(RK.st==='play')rkTimer()}
+async function rkAnswer(p,left){if(RK.st!=='play'||RK.busy)return;RK.busy=true;clearTimeout(RK.tmr);const q=RK.q;
+ document.querySelectorAll('[data-rkp]').forEach(b=>b.disabled=true);
+ try{const r=await api('/ranked/answer',{run:RK.run,pick:p});
+  RK.last={ok:r.ok,late:r.late&&p>=0,left:!!left,gained:r.gained,value:r.value,n:q.n,line:q.line};
+  Object.assign(RK,{score:r.score,lives:r.lives,n:r.n});if(r.info&&ME)ME.ranked=r.info;
+  if(r.done){RK.st='end';RK.end=r.info;RK.q=null;play('over');if(r.info?.rank===1)setTimeout(()=>play('fanfare'),500);acctRender()}
+  else{RK.q=r.q;r.ok?winSound(r.n):play('lose')}}
+ catch(e){RK.st='idle';RK.err=L().rkErr}
+ RK.busy=false;rkRender();if(RK.st==='play')rkTimer()}
+// leaving the page during a question counts as a wrong answer, so looking values up elsewhere doesn't pay
+function rkLeave(){if(RK.st==='play'&&!RK.busy)rkAnswer(-1,true)}
+addEventListener('visibilitychange',()=>{if(document.hidden)rkLeave()});
+addEventListener('blur',()=>{if(cur==='ranked')rkLeave()});
+document.addEventListener('click',e=>{if(e.target.closest('[data-rkgo]'))rkStart();const b=e.target.closest('[data-rkp]');if(b&&!b.disabled)rkAnswer(+b.dataset.rkp)});
+// no right-click menu on the site (text fields keep theirs)
+document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});
+document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault()});
+$('#v-ranked').addEventListener('copy',e=>e.preventDefault());
+
+/* ---------- home: news, game of the day vote, top players, all modes ---------- */
+let NEWS=[],VOTE=null;
+async function homeLoad(){
+ fetch('/news.json?'+Math.floor(Date.now()/6e4)).then(r=>r.ok?r.json():[]).then(d=>{NEWS=Array.isArray(d)?d:d.items||[];homeRender()}).catch(()=>{});
+ if(API_ON)api('/vote').then(v=>{VOTE=v;homeRender()}).catch(()=>{VOTE={err:1};homeRender()});
+ lbLoad()}
+async function vote(p){if(!VOTE?.options)return;try{VOTE=await api('/vote',{p});play('coin');homeRender()}catch(e){}}
+document.addEventListener('click',e=>{const v=e.target.closest('[data-vote]');if(v)vote(+v.dataset.vote)});
+const art=(m)=>{const top=IV.length?IV.slice().sort((a,b)=>b.v-a.v):[];const pickI=k=>top[k]?.i;
+ const g=x=>G.find(y=>y.p===x)?.i;
+ switch(m){
+  case 'ranked':return [pickI(0)];
+  case 'over-under':return [pickI(3)];
+  case 'which':return [pickI(5),pickI(8),'vs'];
+  case 'trade':return [pickI(12),pickI(2),'vs'];
+  case 'daily':return [pickI(20),g(1818)||pickI(25)];
+  case 'og':return ['full',g(1818)||g(189707)];
+  case 'games':return ['full',g(920587237)||G[0]?.i];
+  case 'leaderboard':return [ME?.avatar||pickI(1)];
+ }};
+function artHtml(m){const a=art(m)||[];const full=a[0]==='full',imgs=a.filter(x=>x&&x!=='full'&&x!=='vs');
+ const body=a.includes('vs')&&imgs.length>1?`${im(imgs[0])}<span class="vs">VS</span>${im(imgs[1])}`:imgs.map(x=>im(x)).join('');
+ return `<div class="art${full?' full':''}">${m==='ranked'?`<span class="tag">${L().n9.toUpperCase()}</span>`:''}${body}</div>`}
+function homeRender(){const t=L(),box=$('#homeBox');if(!box)return;const N=NAMES(t);
+ const news=NEWS.filter(n=>n&&(n[S.lang]||n.en)).slice(0,3);
+ let vote='';
+ if(!API_ON)vote=`<p class="empty">${t.lbOff}</p>`;
+ else if(!VOTE)vote=`<p class="empty">${t.loading}</p>`;
+ else if(VOTE.err)vote=`<p class="empty">${t.cErr}</p>`;
+ else{const tot=Object.values(VOTE.counts||{}).reduce((a,b)=>a+b,0),shown=VOTE.mine!=null;
+  vote=`<p>${shown?t.hVoted:t.hVoteQ}</p><div class="vopts">${VOTE.options.map(g=>{const n=VOTE.counts[g.p]||0,pc=tot?Math.round(n/tot*100):0;
+   return `<button class="vopt${VOTE.mine===g.p?' mine':''}" data-vote="${g.p}">${im(g.i,g.n)}<span class="vn">${esc(g.n)}<small>${g.y}${g.c?' · '+esc(g.c):''}</small></span>${shown?`<span class="pc">${pc}%</span><span class="vp"><i style="width:${pc}%"></i></span>`:''}</button>`}).join('')}</div>
+   <p style="margin:10px 0 0;color:var(--mute);font-size:15px">${t.hVotes(tot)} · ${t.lbReset(dur(VOTE.ends-Date.now()))}</p>
+   ${VOTE.winner?`<div class="win">${im(VOTE.winner.i)}<span>${t.hWin(esc(VOTE.winner.n),VOTE.winner.votes)} · <a href="https://www.roblox.com/games/${VOTE.winner.p}" target="_blank" rel="noopener">${t.play}</a></span></div>`:''}`}
+ const modes=['ranked','over-under','which','trade','daily','og','games'];
+ box.innerHTML=`<div class="hero">${$('.logo .lmark').outerHTML}<div><h1><span>Ro</span>Limiteds</h1><p>${t.hTag}</p>
+   <div class="row"><a class="b go" href="/ranked" style="text-decoration:none">${t.lbPlay}</a>${API_ON&&!ME?`<button class="b sec" data-connect>${t.connect}</button>`:''}</div></div></div>
+  ${news.length?`<div class="card hcard news"><h3>${t.hNews}</h3>${news.map(n=>`<div class="ni">${n.date?`<small>${esc(n.date)}</small>`:''}<div>${esc(n[S.lang]||n.en)}</div></div>`).join('')}</div>`:''}
+  <h3 class="hh">${t.hModes}</h3>
+  <div class="modes">${modes.map(m=>`<a class="mode${m==='ranked'?' hot':''}" href="/${PATHS[m]}">${artHtml(m)}<div class="tx"><b>${N[m]}</b><span>${t.hm[m]}</span></div></a>`).join('')}</div>
+  <div class="hgrid"><div class="card hcard"><h3>${t.hVote}</h3>${vote}</div>
+   <div class="card hcard"><h3>${t.hTop}</h3><p>${t.lbWeek}</p>${lbBody(t,5)}<a class="b sec" href="/leaderboard" style="margin-top:12px;text-decoration:none">${t.rkBoard}</a></div></div>`}
+let onView=v=>{if(v==='leaderboard')lbLoad();if(v==='home')homeLoad()};
 
 /* ---------- keys ---------- */
 addEventListener('keydown',e=>{
@@ -935,23 +1075,27 @@ addEventListener('keydown',e=>{
  if(cur==='which'){if(!hg.done){if(e.key==='ArrowLeft')hgPick(0);else if(e.key==='ArrowRight')hgPick(1)}else if(e.key==='Enter')hgNew()}
  if(cur==='trade'){if(!tr.done){if(e.key==='w'||e.key==='W')trPick(true);else if(e.key==='l'||e.key==='L')trPick(false)}else if(e.key==='Enter')trNew()}
  if($('#dlg').open)return;
+ if(cur==='ranked'&&RK.st==='play'){if(e.key==='ArrowUp'){e.preventDefault();rkAnswer(1)}else if(e.key==='ArrowDown'){e.preventDefault();rkAnswer(0)}return}
+ if(cur==='ranked'&&e.key==='Enter'&&RK.st!=='play'&&ME){rkStart();return}
  const q={games:gq,og,daily}[cur];
  if(q&&q.st.started&&!q.st.finished){if(/^[1-4]$/.test(e.key))q.pickKey(+e.key-1);else if(e.key==='Enter'&&q.st.done){e.preventDefault();q.pickKey(-1)}}
 });
 
 /* ---------- start ---------- */
-route();diffBtns();applyLang();dailyDot();acctRender();lbRender();loadMe();if(cur==='leaderboard')lbLoad();
+route();diffBtns();applyLang();dailyDot();acctRender();lbRender();rkRender();homeRender();loadMe();homeLoad();
 $('#uaName').textContent=L().loading;
-fetch('data.json?'+Math.floor(Date.now()/6e5)).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+fetch('/data.json?'+Math.floor(Date.now()/6e5)).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
  DATA_T=d.t;srcLine();setInterval(srcLine,6e4);
  I=d.items.filter(x=>x.i&&x.p!==1);
  IV=I.filter(x=>x.v>0);IR=I.filter(x=>!x.v&&x.r>0&&x.d!==0);
  IA=I.filter(x=>x.a&&x.a.trim()&&x.a.toLowerCase()!==x.n.toLowerCase()&&x.a.length<=8);
  IY=I.filter(x=>x.y>=2006);IU=I.filter(x=>x.u);
- G=d.games.filter(x=>x.i&&x.y);GO=G.filter(x=>x.y<=2015);
+ // keep games most players have heard of: big hits, classics and popular old games
+ const CL=new Set([1818,189707,47324,192800,13822889,17541193,54865335,69184822,137885680,185655149,164051105,142823291,183364845,155615604,277751860,286090429,205224386,379614936,566399244,370731277,920587237,1224212277,735030788,738339342,863266079,606849621,893973440,1554960397,2317712696,1537690962,1962086868,1417427737,2788229376,4520749081,3260590327,2753915549,4623386862,4924922222,5130598377,6516141723,6284583030,9872472334,8737899170,12411473842]);
+ G=d.games.filter(x=>x.i&&x.y&&(x.v>=5e8||CL.has(x.p)||(x.y<=2015&&x.v>=5e7)));GO=G.filter(x=>x.y<=2015);
  const IOLD=IY.filter(x=>x.y<=2012);
  OGA={gPic:[GO],gOlder:[GO],gYear:[GO],gMaker:[GO],gVisits:[GO],iYear:[IOLD],iOlder:[IOLD],fact:[QOG]};
- ticker();uaNew();hgNew();trNew();buildDaily();
+ ticker();uaNew();hgNew();trNew();buildDaily();homeRender();
  gq.start();og.render();daily.render();
 }).catch(e=>{console.error(e);$('#uaName').textContent=L().fail});
 }

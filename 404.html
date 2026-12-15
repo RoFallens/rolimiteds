@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoLimiteds</title>
+<meta name="description" content="Roblox limited value game: guess if a limited's value is over or under, pick which is worth more, call trades a W or L, play the daily challenge, test how OG you are and answer endless Roblox game and item quizzes. Real Rolimons values, updated every hour. English and Turkish.">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RoLimiteds: Roblox limited value game">
+<meta property="og:description" content="Over or under? W or L trade? Real Rolimons values, endless Roblox quizzes and a daily challenge.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#191b1d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='6' width='52' height='52' rx='13' fill='%2300b06f' transform='rotate(-7 32 32)'/%3E%3Cpath d='M22 48V16h12a9 9 0 0 1 2 17.8L44 48h-8l-7-13h-1v13z M28 22v8h5a4 4 0 0 0 0-8z' fill='%23fff' fill-rule='evenodd'/%3E%3Cpath d='M41 13l7 0 0 7' stroke='%23f6b702' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://tr.rbxcdn.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+--bg:light-dark(#f2f4f5,#232527);
+--panel:light-dark(#ffffff,#2c2e30);
+--thumb:light-dark(#e3e5e7,#393b3d);
+--ink:light-dark(#393b3d,#ffffff);
+--head:light-dark(#191b1d,#ffffff);
+--mute:light-dark(#606162,#bdbebe);
+--line:light-dark(#d6d8da,#46484a);
+--nav:light-dark(#ffffff,#191b1d);
+--sec:light-dark(#ffffff,#393b3d);
+--blue:#335fff;--green:#00b06f;--red:#e2231a;--gold:#f6b702}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+/* no text selection, image dragging or long-press menus anywhere, except in text fields */
+body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+input,textarea,.code span{user-select:text;-webkit-user-select:text}
+img{-webkit-user-drag:none;user-drag:none}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:17px/1.45 "Source Sans 3","Builder Sans","Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer;color:inherit}
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+a{color:var(--blue)}
+.band{padding-left:max(3vw,16px);padding-right:max(3vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.rbx{display:inline-block;width:.82em;height:.82em;vertical-align:-.06em;margin-right:.22em;flex:none}
+
+/* top bar */
+header{background:var(--nav);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap;padding-block:8px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--head)}
+.mark{display:flex;align-items:center;gap:4px;font-weight:900;font-size:22px;line-height:1}
+.mark b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:6px;color:#fff}
+.mark .w{background:var(--green);transform:rotate(-8deg)}.mark .l{background:var(--red);transform:rotate(7deg)}
+.mark span{font-size:14px;color:var(--mute);font-weight:700;margin:0 2px}
+.lmark{width:38px;height:38px;flex:none;filter:drop-shadow(0 2px 3px #0004)}.word{font-weight:900;font-size:25px;letter-spacing:-.02em;line-height:1}.word .ro{color:var(--green)}
+.logo small{font-size:15px;color:var(--mute);font-weight:600}
+.sp{flex:1}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--thumb);border-radius:8px;padding:0 10px;min-height:36px;font-size:15px;font-weight:700;color:var(--head)}
+.chip span{color:var(--mute);font-weight:600}
+.chip.bump{animation:bump .35s}
+@keyframes bump{40%{transform:scale(1.12);background:color-mix(in srgb,var(--gold) 45%,var(--thumb))}}
+.ib{border:0;background:var(--thumb);border-radius:8px;min-height:36px;min-width:40px;display:inline-grid;place-items:center;color:var(--head)}
+.lang{display:flex;background:var(--thumb);border-radius:8px;padding:3px}
+.lang button{border:0;background:none;border-radius:6px;min-height:30px;min-width:40px;font-weight:800;font-size:14px;color:var(--mute)}
+.lang button[aria-pressed=true]{background:var(--panel);color:var(--head);box-shadow:0 1px 2px #0003}
+.disc{display:inline-flex;align-items:center;gap:8px;background:#5865f2;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;padding:0 14px;min-height:36px;font-size:15px}
+.tick{overflow:hidden;white-space:nowrap;border-top:1px solid var(--line);font-size:14px;display:flex;align-items:center}
+.live{flex:none;display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:13px;padding:0 12px 0 0;color:var(--mute)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--mute)}
+.live.on{color:var(--green)}.live.on i{background:var(--green);animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.35}}
+.tkw{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.tk{display:inline-flex;gap:26px;padding:7px 0;animation:tk 90s linear infinite}
+.tk span{color:var(--mute);font-weight:600}.tk b{color:var(--head);margin-left:6px}
+.tk .up{color:var(--green)}.tk .dn{color:var(--red)}
+@keyframes tk{to{transform:translateX(-50%)}}
+
+/* bar under the header on game pages: back home + where you are */
+.crumb{display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.crumb a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:8px;background:var(--thumb);color:var(--head);text-decoration:none;font-weight:800;font-size:15px}
+.crumb a:hover{filter:brightness(1.08)}
+.crumb b{font-size:clamp(20px,2.4vw,24px);color:var(--head)}
+.crumb .sp{flex:1}
+/* home */
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,30px);align-items:center;padding:clamp(18px,3vw,32px);border-radius:14px;background:linear-gradient(120deg,color-mix(in srgb,var(--green) 22%,var(--panel)),var(--panel) 60%);box-shadow:0 1px 3px #0000001a}
+.hero .lmark{width:clamp(76px,10vw,120px);height:auto}
+.hero h1{margin:0;font-size:clamp(34px,5vw,56px);line-height:1;color:var(--head);font-weight:900;letter-spacing:-.02em}.hero h1 span{color:var(--green)}
+.hero p{margin:8px 0 0;color:var(--mute);font-size:clamp(16px,1.6vw,19px);max-width:640px}
+.hero .row .b{width:auto;padding:0 22px}
+@media(max-width:560px){.hero{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center}.hero .row{justify-content:center}}
+.hh{margin:30px 0 12px;font-size:22px;color:var(--head)}
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.mode{display:grid;grid-template-rows:auto 1fr;background:var(--panel);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 1px 3px #0000001a;transition:transform .12s,box-shadow .12s}
+.mode:hover{transform:translateY(-3px);box-shadow:0 8px 20px #0003}
+.mode .art{position:relative;aspect-ratio:16/9;background:var(--thumb);display:flex;align-items:center;justify-content:center;gap:4%;overflow:hidden}
+.mode .art img{height:78%;width:auto;max-width:46%;object-fit:contain;filter:drop-shadow(0 4px 8px #0005)}
+.mode .art.full img{height:100%;width:100%;max-width:none;object-fit:cover;filter:none}
+.mode .art .vs{font-weight:900;font-size:22px;color:var(--head)}
+.mode .art .tag{position:absolute;left:10px;top:10px;background:var(--red);color:#fff;font-weight:900;font-size:12px;border-radius:5px;padding:3px 7px;letter-spacing:.04em}
+.mode .tx{padding:12px 14px 14px}.mode b{display:block;font-size:19px;color:var(--head)}.mode span{color:var(--mute);font-size:15px}
+.mode.hot{outline:2px solid var(--gold)}
+@media(max-width:560px){.modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mode .tx{padding:9px 10px 11px}.mode b{font-size:16px}.mode span{font-size:13px}}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;margin-top:14px}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.hcard h3{margin:0 0 4px;color:var(--head);font-size:20px}
+.hcard>p{margin:0 0 12px;color:var(--mute)}
+.news{margin-top:14px;border-left:4px solid var(--gold)}
+.news .ni{padding:8px 0;border-top:1px solid var(--line)}.news .ni:first-of-type{border-top:0}
+.news small{color:var(--mute);font-weight:700}
+.vopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:480px){.vopts{grid-template-columns:minmax(0,1fr)}}
+.vopt{position:relative;display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;align-items:center;text-align:left;border:2px solid transparent;background:var(--thumb);border-radius:10px;padding:8px;overflow:hidden}
+.vopt img{width:54px;height:54px;border-radius:8px;object-fit:cover}
+.vopt .vn{font-weight:800;color:var(--head);line-height:1.15;z-index:1}.vopt .vn small{display:block;color:var(--mute);font-weight:600}
+.vopt.mine{border-color:var(--green)}
+.vopt .vp{position:absolute;inset:auto 0 0 0;height:4px;background:var(--line)}.vopt .vp i{display:block;height:100%;background:var(--green)}
+.vopt .pc{position:absolute;right:10px;top:8px;font-weight:900;color:var(--head);font-size:15px}
+.win{display:flex;align-items:center;gap:10px;margin-top:12px;color:var(--mute)}.win img{width:34px;height:34px;border-radius:6px}
+/* ranked */
+.rk{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.rkhud{display:flex;align-items:center;gap:14px}.rkhud .hearts{margin:0}
+.rules{text-align:left;margin:0 auto;padding-left:22px;color:var(--ink);display:grid;gap:6px;max-width:560px}
+.new{background:var(--red);color:#fff;font-size:11px;font-weight:900;border-radius:4px;padding:1px 5px;letter-spacing:.03em}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}
+
+main{padding-top:20px;padding-bottom:48px}
+.view{display:none}.view.on{display:block}
+h2.t{font-size:clamp(24px,3vw,30px);line-height:1.1;margin:0 0 4px;color:var(--head);font-weight:800}
+.lead{margin:0 0 18px;color:var(--mute)}
+.card{background:var(--panel);border-radius:10px;padding:clamp(16px,2.2vw,24px);box-shadow:0 1px 3px #0000001a}
+
+/* item page */
+.item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
+@media(max-width:820px){.item{grid-template-columns:minmax(0,1fr)}}
+.thumb{position:relative;background:var(--thumb);border-radius:10px;aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
+.thumb img,.pic img{width:100%;height:100%;object-fit:contain;display:block}
+.thumb img{width:92%;height:92%}
+.ltag{position:absolute;left:10px;bottom:10px;display:flex;border-radius:4px;overflow:hidden;font-weight:800;font-size:12px;letter-spacing:.04em;line-height:1;box-shadow:0 1px 2px #0004}
+.ltag b{background:var(--green);color:#fff;padding:4px 7px}.ltag i{font-style:normal;background:#02784b;color:#fff;padding:4px 6px}
+.idnum{position:absolute;right:12px;top:10px;font-size:13px;color:var(--mute);font-weight:600}
+.iname{font-size:clamp(26px,3.4vw,36px);line-height:1.08;font-weight:800;color:var(--head);margin:2px 0 6px}
+.by{color:var(--mute);margin:0 0 14px}.by b{color:var(--blue)}
+.rows{border-top:1px solid var(--line)}
+.r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.r>span{color:var(--mute);font-weight:600}
+.r>b{color:var(--head);font-weight:700;text-align:right}
+.price{display:flex;align-items:center;font-size:clamp(34px,5vw,48px);font-weight:800;color:var(--head);line-height:1;font-variant-numeric:tabular-nums}
+.ask{margin:16px 0 4px;font-weight:700;color:var(--head)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 0}
+.b{border:0;border-radius:8px;min-height:52px;font-size:19px;font-weight:800;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;transition:filter .1s,transform .06s}
+.b:hover:not(:disabled){filter:brightness(1.08)}
+.b:active:not(:disabled){transform:scale(.98)}
+.b:disabled{opacity:.4;cursor:default}
+.b.up{background:var(--green)}.b.down{background:var(--red)}
+.b.go{background:var(--blue);width:100%}
+.b.sec{background:var(--sec);color:var(--head);border:1px solid var(--line);font-size:17px;min-height:46px}
+.res{margin-top:14px;border-radius:8px;padding:12px 14px;background:var(--thumb);min-height:76px}
+.res.ok{background:color-mix(in srgb,var(--green) 16%,var(--panel));box-shadow:inset 3px 0 0 var(--green)}
+.res.no{background:color-mix(in srgb,var(--red) 14%,var(--panel));box-shadow:inset 3px 0 0 var(--red)}
+.res h3{margin:0 0 2px;font-size:20px;color:var(--head);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.res p{margin:0;color:var(--mute)}
+.val{color:var(--head);font-weight:800}
+.wl{display:inline-grid;place-items:center;min-width:32px;height:30px;padding:0 7px;border-radius:6px;color:#fff;font-weight:900}
+.ok .wl,.wl.ok{background:var(--green)}.no .wl,.wl.no{background:var(--red)}
+.stats{display:flex;gap:22px;margin-top:16px;flex-wrap:wrap;align-items:flex-end}
+.stat span{display:block;font-size:14px;color:var(--mute);font-weight:600}
+.stat b{font-size:26px;font-weight:800;color:var(--head);font-variant-numeric:tabular-nums}
+.hearts{display:flex;gap:4px;margin-top:6px}
+.hearts i{width:20px;height:18px;background:var(--red);clip-path:path("M10 18 L1.5 9.5 A4.8 4.8 0 0 1 10 3.2 A4.8 4.8 0 0 1 18.5 9.5 Z")}
+.hearts i.off{background:var(--line)}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.seg button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 14px;min-height:42px;font-weight:700;color:var(--head)}
+.seg button[aria-pressed=true]{background:var(--head);color:var(--bg);border-color:var(--head)}
+.seg small{font-weight:600;opacity:.7;margin-left:4px;font-size:14px}
+
+/* catalog tiles */
+.duel{display:grid;grid-template-columns:repeat(2,minmax(0,280px));gap:18px;justify-content:center}
+.tile{border:0;background:none;padding:0;text-align:left;display:flex;flex-direction:column;gap:6px;border-radius:10px}
+.tile .thumb{outline:3px solid transparent;outline-offset:-3px;transition:outline-color .12s}
+.tile:hover:not(:disabled) .thumb{outline-color:var(--blue)}
+.tile:disabled{cursor:default}
+.tile.win .thumb{outline-color:var(--green)}.tile.lose .thumb{outline-color:var(--red)}
+.tile.lose{opacity:.75}
+.tile .nm{font-weight:700;font-size:18px;line-height:1.2;color:var(--head)}
+.tile .pv{display:flex;align-items:center;font-weight:700;font-size:18px;color:var(--mute);font-variant-numeric:tabular-nums;flex-wrap:wrap;gap:4px}
+.tile .pv small{font-size:14px;font-weight:600}
+.tile.win .pv,.tile.lose .pv{color:var(--head)}
+
+/* trade */
+.trade{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:stretch}
+@media(max-width:820px){.trade{grid-template-columns:minmax(0,1fr)}.swap{transform:rotate(90deg);justify-self:center}}
+.side{background:var(--panel);border-radius:10px;padding:14px;box-shadow:0 1px 3px #0000001a;display:flex;flex-direction:column}
+.side h3{margin:0 0 10px;font-size:16px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;flex:1}
+.slot{display:flex;flex-direction:column;gap:4px}
+.slot .thumb{border-radius:8px}
+.slot .nm{font-weight:700;font-size:15px;line-height:1.2;color:var(--head)}
+.slot .pv{font-weight:700;font-size:15px;color:var(--mute);display:flex;align-items:center}
+.sum{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-weight:800;color:var(--head);font-size:20px}
+.sum span{font-size:15px;color:var(--mute);font-weight:600}
+.swap{align-self:center;font-size:30px;color:var(--mute)}
+
+/* quiz */
+.quiz{max-width:900px;margin:0 auto}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.qbig{font-size:clamp(23px,3.2vw,32px);font-weight:800;line-height:1.15;margin:6px 0 14px;color:var(--head)}
+.qsub{margin:-6px 0 16px;color:var(--mute);font-size:18px}
+.acr{display:inline-block;background:var(--thumb);color:var(--head);border-radius:10px;padding:10px 22px;font-size:clamp(40px,8vw,68px);font-weight:900;line-height:1;margin-bottom:18px}
+.quote{background:var(--thumb);border-radius:10px;padding:14px 16px;margin-bottom:18px;color:var(--head);font-size:18px;font-style:italic;overflow-wrap:anywhere}
+.qwrap{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(16px,2.5vw,28px);align-items:start}
+@media(max-width:760px){.qwrap{grid-template-columns:minmax(0,1fr)}}
+.pic{position:relative;aspect-ratio:1;width:100%;max-width:340px;margin:0 auto;border-radius:10px;overflow:hidden;background:var(--thumb)}
+.pic img{transition:transform .35s ease}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{border:1px solid var(--line);background:var(--sec);border-radius:8px;padding:10px 14px;min-height:56px;text-align:left;font-weight:700;font-size:17px;display:flex;align-items:center;gap:12px;color:var(--head)}
+.opt img{width:44px;height:44px;flex:none;border-radius:6px;background:var(--thumb);object-fit:contain}
+.opt kbd{margin-left:auto;font:600 13px/1 inherit;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:3px 6px}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--green);background:color-mix(in srgb,var(--green) 14%,var(--panel))}
+.opt.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--panel))}
+.qtiles{display:grid;grid-template-columns:repeat(2,minmax(0,250px));gap:16px;justify-content:center}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.row .b{flex:1 1 200px}
+.expl{margin-top:14px;color:var(--mute);min-height:1.5em}
+.expl a{font-weight:700}
+.cnt{background:var(--thumb);color:var(--mute);border-radius:8px;padding:5px 12px;font-size:15px;font-weight:600}
+.cnt b{color:var(--head);font-size:17px}
+.prog{display:flex;gap:4px;margin:6px 0 16px}
+.prog i{flex:1;height:6px;border-radius:3px;background:var(--thumb)}
+.prog i.ok{background:var(--green)}.prog i.no{background:var(--red)}.prog i.cur{background:var(--blue)}
+.rank{text-align:center;padding:16px 0}
+.rank .pc{font-size:clamp(56px,9vw,88px);font-weight:900;line-height:1;color:var(--head)}
+.rank h3{font-size:clamp(26px,4vw,36px);margin:6px 0;color:var(--head)}
+.grid{font-size:28px;letter-spacing:2px;margin:10px 0}
+.intro{display:grid;gap:14px;max-width:640px;margin:0 auto;text-align:center;padding:10px 0}
+.intro h2{margin:0;font-size:clamp(28px,4vw,40px);color:var(--head)}
+.intro p{margin:0;color:var(--mute)}
+.badge{display:inline-block;background:var(--gold);color:#191b1d;font-weight:900;border-radius:6px;padding:2px 10px;font-size:14px;justify-self:center}
+
+/* account */
+.acct{border:0;background:var(--green);color:#fff;border-radius:8px;min-height:36px;padding:0 12px;font-weight:800;font-size:15px;display:inline-flex;align-items:center;gap:8px}
+.acct.on{background:var(--thumb);color:var(--head);padding:0 10px 0 4px}
+.acct img{width:28px;height:28px;border-radius:50%;background:var(--panel)}
+.acct small{color:var(--mute);font-weight:700}
+dialog{border:0;border-radius:12px;background:var(--panel);color:var(--ink);padding:0;width:min(520px,calc(100vw - 24px));box-shadow:0 20px 60px #0008}
+dialog::backdrop{background:#000a}
+.dlg{padding:22px;display:grid;gap:14px}
+.dlg h3{margin:0;font-size:24px;color:var(--head)}
+.dlg p{margin:0;color:var(--mute)}
+.dlg input{font:inherit;font-size:19px;border:1px solid var(--line);background:var(--sec);color:var(--head);border-radius:8px;padding:12px 14px;min-height:52px;width:100%}
+.dlg input:focus{outline:3px solid var(--blue);outline-offset:0}
+.dlg ol{margin:0;padding-left:22px;color:var(--ink);display:grid;gap:6px}
+.code{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--thumb);border-radius:10px;padding:12px 14px;font-size:24px;font-weight:900;color:var(--head);letter-spacing:.02em}
+.code button{font-size:14px;font-weight:800;border:0;border-radius:6px;background:var(--panel);padding:6px 10px;color:var(--head)}
+.who{display:flex;align-items:center;gap:14px}
+.who img{width:72px;height:72px;border-radius:50%;background:var(--thumb)}
+.who b{display:block;font-size:22px;color:var(--head);line-height:1.1}.who span{color:var(--mute)}
+.err{color:var(--red)!important;font-weight:700}
+.x{position:absolute;right:10px;top:10px;border:0;background:var(--thumb);border-radius:8px;width:36px;height:36px;font-size:20px;color:var(--head)}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi{background:var(--thumb);border-radius:10px;padding:10px 12px}
+.kpi span{display:block;font-size:14px;color:var(--mute);font-weight:600}.kpi b{font-size:22px;color:var(--head);display:flex;align-items:center}
+
+/* leaderboard */
+.lb{display:grid;gap:6px;margin-top:6px}
+.lbr{display:grid;grid-template-columns:44px 44px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--panel);border-radius:10px;padding:8px 14px 8px 10px;box-shadow:0 1px 2px #0000001a}
+.lbr.me{outline:2px solid var(--blue)}
+.lbr .rk{font-weight:900;font-size:20px;color:var(--mute);text-align:center}
+.lbr:nth-child(1) .rk{color:#f6b702}.lbr:nth-child(2) .rk{color:#b7c0c7}.lbr:nth-child(3) .rk{color:#cd7f32}
+.lbr img{width:44px;height:44px;border-radius:50%;background:var(--thumb)}
+.lbr .nm{font-weight:800;color:var(--head);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbr .nm small{display:block;color:var(--mute);font-weight:600;font-size:14px}
+.lbr .sc{font-weight:900;font-size:19px;color:var(--head);display:flex;align-items:center;font-variant-numeric:tabular-nums}
+.empty{text-align:center;color:var(--mute);padding:30px 0}
+
+/* how OG are you: an old-school look with studs */
+.ogx{--og:#0b6ec5;--og2:#0a4f8f;border-radius:14px;overflow:hidden;background:var(--panel);box-shadow:0 1px 3px #0000001a;max-width:980px;margin:0 auto}
+.ogtop{position:relative;padding:18px clamp(16px,2.5vw,26px);color:#fff;background:
+ radial-gradient(circle at 50% 50%,#ffffff2e 0 5px,#0003 6px,transparent 7px) 0 0/22px 22px,linear-gradient(180deg,var(--og),var(--og2));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.ogtop h2{margin:0;font-size:clamp(24px,3.4vw,34px);font-weight:900;letter-spacing:.01em;text-shadow:0 2px 0 #0005}
+.ogtop .cnt{background:#0006;color:#fff}.ogtop .cnt b{color:#fff}
+.ogin{padding:clamp(16px,2.5vw,26px)}
+.cat{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:4px 9px;color:#fff;background:var(--og)}
+.cat.item{background:var(--green)}.cat.fact{background:#8a4fd8}
+.timer{height:8px;border-radius:4px;background:var(--thumb);overflow:hidden;margin:10px 0 4px}
+.timer i{display:block;height:100%;background:var(--gold);transform-origin:left;width:100%}
+.ladder{display:grid;gap:8px;max-width:520px;margin:0 auto;text-align:left}
+.step{display:flex;align-items:center;gap:12px;background:var(--thumb);border-radius:10px;padding:8px 12px}
+.step .tier{width:40px;height:40px;border-radius:9px;display:grid;place-items:center;font-weight:900;color:#fff;flex:none;font-size:15px}
+.step b{color:var(--head)}.step span{color:var(--mute);margin-left:auto;font-weight:700}
+.step.got{outline:2px solid var(--gold)}
+.t0{background:#7b8188}.t1{background:#c98a4b}.t2{background:#2f9e5a}.t3{background:#335fff}.t4{background:linear-gradient(135deg,#f6b702,#e2231a)}
+.rcard{display:grid;justify-items:center;gap:6px;text-align:center;padding:8px 0 4px}
+.rcard .tier{width:110px;height:110px;border-radius:24px;display:grid;place-items:center;font-size:44px;font-weight:900;color:#fff;box-shadow:0 8px 24px #0004;transform:rotate(-4deg)}
+.rcard h3{margin:8px 0 0;font-size:clamp(28px,4vw,40px);color:var(--head)}
+.rev{display:grid;gap:6px;margin-top:18px}
+.rev div{display:flex;gap:10px;align-items:baseline;background:var(--thumb);border-radius:8px;padding:8px 12px}
+.rev small{color:var(--mute);margin-left:auto;text-align:right}
+
+footer{background:var(--nav);border-top:1px solid var(--line);color:var(--mute);padding-block:24px;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer p{margin:3px 0;max-width:80ch}
+footer a{color:var(--head)}
+.made{color:var(--head);font-weight:800;font-size:17px}
+
+@media(min-width:1600px){html{zoom:1.25}}
+@media(min-width:2200px){html{zoom:1.6}}
+@media(min-width:3000px){html{zoom:2.1}}
+@media(pointer:coarse){.b{min-height:64px}.opt{min-height:64px}.seg button{min-height:50px}.opt kbd{display:none}}
+@media(max-width:600px){.logo small{display:none}.chip span{display:none}}
+@keyframes pop{0%{transform:scale(.96);opacity:.5}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .18s ease-out}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .25s}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="rbx" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.6 21.2 6.9v10.2L12 22.4 2.8 17.1V6.9L12 1.6Zm0 2.9L5.3 8.3v7.4L12 19.5l6.7-3.8V8.3L12 4.5Zm-3.3 4.6h6.6v5.8H8.7V9.1Zm2.3 2.2v1.4h2v-1.4h-2Z"/></symbol></svg>
+<header class="band">
+ <div class="wrap">
+  <div class="bar">
+   <a class="logo" href="/" aria-label="RoLimiteds"><svg class="lmark" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="6" width="52" height="52" rx="13" fill="#00b06f" transform="rotate(-7 32 32)"/><path d="M22 48V16h12a9 9 0 0 1 2 17.8L44 48h-8l-7-13h-1v13z M28 22v8h5a4 4 0 0 0 0-8z" fill="#fff" fill-rule="evenodd"/><path d="M41 13h7v7" stroke="#f6b702" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="word"><span class="ro">Ro</span>Limiteds</span><small data-i="tag">Limited value game</small></a>
+   <div class="sp"></div>
+   <span class="chip" id="totC"><span data-i="pts">Points</span><svg class="rbx"><use href="#rbx"/></svg><b id="tot">0</b></span>
+   <button class="acct" id="acct"></button>
+   <button class="ib" id="snd" aria-label="Sound"></button>
+   <div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="tr">TR</button></div>
+   <a class="disc" href="https://discord.gg/YUB95f8bnU"><svg width="20" height="15" viewBox="0 0 71 55" aria-hidden="true"><path fill="#fff" d="M60.1 4.9A58.5 58.5 0 0 0 45.6.4a40 40 0 0 0-1.8 3.7 54 54 0 0 0-16.2 0A39 39 0 0 0 25.7.4 58.4 58.4 0 0 0 11.2 5C2 18.6-.5 32 .7 45.200a58.9 58.9 0 0 0 18 9.1 43 43 0 0 0 3.8-6.2 38 38 0 0 1-6-2.9l1.5-1.1a42 42 0 0 0 36 0l1.5 1.1a38 38 0 0 1-6 2.9 43 43 0 0 0 3.8 6.2 58.7 58.7 0 0 0 18-9.1C72.7 30 68.8 16.7 60.1 4.9ZM23.7 37.1c-3.5 0-6.4-3.200-6.4-7.200s2.8-7.200 6.4-7.200 6.500 3.300 6.400 7.200c0 4-2.800 7.200-6.400 7.200Zm23.6 0c-3.500 0-6.400-3.200-6.400-7.200s2.800-7.200 6.400-7.200 6.500 3.300 6.400 7.200c0 4-2.800 7.200-6.400 7.200Z"/></svg>Discord</a>
+  </div>
+  <div class="tick" aria-hidden="true"><span class="live" id="live"><i></i><span id="liveT"></span></span><div class="tkw"><div class="tk" id="tk"></div></div></div>
+ </div>
+</header>
+
+<main class="band"><div class="wrap">
+ <nav class="crumb" id="crumb" hidden><a href="/" data-i="back">← Home</a><b id="crumbT"></b><span class="sp"></span><a href="/leaderboard" id="crumbLb" data-i="n8">Leaderboard</a></nav>
+
+<section class="view" id="v-home"><div id="homeBox"></div></section>
+<section class="view" id="v-ranked"><div class="card quiz rk" id="rkBox"></div></section>
+
+<section class="view" id="v-over-under">
+ <div class="seg" role="group" aria-label="Difficulty" id="diff">
+  <button data-d="kolay" data-i="d1">Easy</button><button data-d="orta" data-i="d2">Medium</button><button data-d="zor" data-i="d3">Hard</button><button data-d="uzman"><span data-i="d4">Expert</span><small data-i="d4s">no names</small></button>
+ </div>
+ <div class="item">
+  <div class="thumb" id="uaThumb"></div>
+  <div>
+   <div class="iname" id="uaName">…</div>
+   <p class="by" id="uaBy"></p>
+   <div class="rows">
+    <div class="r"><span data-i="uq1">Trade chat says</span><div class="price" id="uaT">–</div></div>
+    <div class="r"><span id="uaVL">Value</span><b id="uaV">?</b></div>
+    <div class="r"><span>RAP</span><b id="uaR">?</b></div>
+    <div class="r"><span data-i="demand">Demand</span><b id="uaD">?</b></div>
+   </div>
+   <p class="ask" id="uaAsk"></p>
+   <div class="btns"><button class="b up" id="uaUp">▲ <span data-i="over">Over</span></button><button class="b down" id="uaDown">▼ <span data-i="under">Under</span></button></div>
+   <div class="res" id="uaRes"></div>
+   <button class="b go" id="uaNext" style="margin-top:10px" hidden></button>
+   <div class="stats">
+    <div class="stat"><span data-i="streak">Streak</span><b id="uaS">0</b></div>
+    <div class="stat"><span data-i="best">Best</span><b id="uaB">0</b></div>
+    <div class="stat"><span data-i="lives">Lives</span><div class="hearts" id="uaH"></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="v-which">
+ <div class="qhead"><div><h2 class="t" data-i="hgT">Which one is worth more?</h2><p class="lead" data-i="hgq">Keep a streak and the gap gets smaller.</p></div>
+  <div style="display:flex;gap:8px"><span class="cnt"><span data-i="streak">Streak</span> <b id="hgS">0</b></span><span class="cnt"><span data-i="best">Best</span> <b id="hgB">0</b></span></div></div>
+ <div class="duel" id="duel"></div>
+ <div class="quiz"><div class="res" id="hgRes" style="min-height:0"></div>
+ <button class="b go" id="hgNext" style="margin-top:10px" hidden data-i="next">Next →</button></div>
+</section>
+
+<section class="view" id="v-trade">
+ <div class="qhead"><div><h2 class="t" data-i="trT">W or L trade?</h2><p class="lead" data-i="trq">You give the left side and get the right side. Is it a W?</p></div>
+  <div style="display:flex;gap:8px"><span class="cnt"><span data-i="streak">Streak</span> <b id="trS">0</b></span><span class="cnt"><span data-i="best">Best</span> <b id="trB">0</b></span></div></div>
+ <div class="trade" id="trBox"></div>
+ <div class="quiz">
+  <div class="btns" style="margin-top:16px"><button class="b up" id="trW">W</button><button class="b down" id="trL">L</button></div>
+  <div class="res" id="trRes" style="min-height:0"></div>
+  <button class="b go" id="trNext" style="margin-top:10px" hidden data-i="nextT">Next trade →</button>
+ </div>
+</section>
+
+<section class="view" id="v-daily"><div class="card quiz" id="dBox"></div></section>
+<section class="view" id="v-og"><div class="ogx" id="ogBox"></div></section>
+<section class="view" id="v-games"><div class="card quiz" id="gqBox"></div></section>
+<section class="view" id="v-leaderboard"><div class="quiz" id="lbBox"></div></section>
+
+</div></main>
+
+<i id="dailyDot" hidden></i><dialog id="dlg"><div id="dlgBody"></div></dialog>
+
+<footer class="band"><div class="wrap">
+ <div>
+  <p class="made" data-i="by">Made by Fallens</p>
+  <p id="src"></p>
+  <p data-i="f2">Fan-made. Not affiliated with Roblox Corporation or Rolimons.</p>
+ </div>
+ <a class="disc" href="https://discord.gg/YUB95f8bnU" style="min-height:46px;font-size:16px" data-i="join">Join our Discord</a>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let R=Math.random;
+const rnd=a=>a[Math.floor(R()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const sample=(a,n)=>shuf(a).slice(0,n);
+const seeded=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const RBX='<svg class="rbx"><use href="#rbx"/></svg>';
+
+/* ---------- words ---------- */
+const TYPES={8:['Hat','Şapka'],18:['Face','Yüz'],19:['Gear','Gear'],41:['Hair','Saç'],42:['Face accessory','Yüz aksesuarı'],43:['Neck accessory','Boyun aksesuarı'],44:['Shoulder accessory','Omuz aksesuarı'],45:['Front accessory','Ön aksesuar'],46:['Back accessory','Sırt aksesuarı'],47:['Waist accessory','Bel aksesuarı']};
+const T={
+en:{tag:'Limited value game',pts:'Points',bestAll:'Best streak',n1:'Over or under',n2:'Worth more',n3:'W or L trade',n4:'Daily challenge',n5:'Game quiz',n6:'How OG are you?',n7:'Limited quiz',
+ d1:'Easy',d2:'Medium',d3:'Hard',d4:'Expert',d4s:'no names',uq1:'Trade chat says',value:'Value',demand:'Demand',
+ askV:'Is the real <u>value</u> over or under that?',askR:'This one has no Rolimons value. Is its <u>RAP</u> over or under that?',
+ over:'Over',under:'Under',streak:'Streak',best:'Best',lives:'Lives',limited:'Limited',by:'Made by Fallens',byRob:'By <b>Roblox</b>',
+ uaIntro:'You get 3 lives. Every right call adds to your streak. Keyboard: ↑ over, ↓ under.',uaAsk:'Over or under?',uaExp:'Expert mode: no name, just the item. ',mystery:'Mystery limited',
+ nextL:'Next limited →',restart:'Run it back →',off:(p,up)=>`That's ${p}% ${up?'above':'below'} the number.`,over_:'Game over.',streakEnd:n=>`You ended on a streak of ${n}.`,
+ hgT:'Which one is worth more?',hgq:'Keep a streak and the gap gets smaller.',hgPick:'Tap the one worth more. Keyboard: ← left, → right.',
+ more:(n,r)=>`${n} is worth ${r} more.`,times:x=>`${x}x`,next:'Next →',endAt:n=>`Streak ended at ${n}.`,
+ trT:'W or L trade?',trq:'You give the left side and get the right side. Is it a W?',give:'You give',get:'You get',total:'Total',trAsk:'W or L for you? Keyboard: W or L.',
+ trRes:(d,w)=>w?`You'd gain ${d} in value.`:`You'd lose ${d} in value.`,nextT:'Next trade →',
+ right:'Right',qn:n=>`Question ${n}`,nextQ:'Next question →',zoom:'Zoom out (−1 point)',
+ live:'Live',ago:m=>m<2?'updated just now':m<60?`updated ${m} min ago`:`updated ${Math.round(m/60)} h ago`,
+ src:t=>`Values, RAP and demand from <a href="https://www.rolimons.com/items">Rolimons</a>, refreshed every hour (last update ${t}). Pictures, games and item details from Roblox.`,
+ f2:'Fan-made. Not affiliated with Roblox Corporation or Rolimons.',loading:'Loading…',fail:'Couldn\'t load the data. Try refreshing.',join:'Join our Discord',
+ soundOn:'Sound on',soundOff:'Sound off',dem:['No demand','Terrible','Low','Normal','High','Amazing'],tr:['Lowering','Unstable','Stable','Raising','Fluctuating'],
+ gqT:'Game quiz',gqI:'Endless questions about well-known Roblox games: pictures, creators, release years and descriptions.',
+ tqT:'Limited quiz',tqI:'Endless questions about limiteds: acronyms, release years, Limited U stock, demand, favorites.',
+ ogT:'How OG are you?',ogI:'10 random rounds about old games, old limiteds and old Roblox. Every run is different.',ogStart:'Start the test',ogSee:'See my rank →',ogAgain:'Take it again',ogNext:'Next round →',
+ ogScore:(s,m)=>`${s} of ${m} points`,ranks:[['Fresh account','You just got here, huh?'],['Bacon Hair','You know a few names.'],['Regular','You\'ve been around a while.'],['Veteran','You remember the good old days.'],['True OG','You probably still had Tix.']],
+ dT:'Daily challenge',dI:'10 questions, the same for everyone today. One try. Share your score with the server.',dStart:'Play today\'s challenge',dDone:'Come back tomorrow for a new one.',
+ dNext:h=>`Next challenge in ${h}.`,dShare:'Copy my result',dCopied:'Copied!',dNum:n=>`Daily #${n}`,dBest:'Best daily score',
+ // question templates
+ qAcr:'Which limited do traders call this?',qAcrN:'What do traders call this limited?',qYear:n=>`What year did ${n} come out?`,qOlder:'Which one came out first?',
+ qU:n=>`Is ${n} a Limited or a Limited U?`,lim:'Limited',limU:'Limited U',exU:'Limited U items were sold in a fixed, numbered stock.',exL:'Plain Limiteds sold without a stock limit until they went offsale.',
+ qDem:'Which one has higher demand on Rolimons?',qFav:'Which one has more favorites?',qStock:n=>`About how many copies of ${n} exist?`,qType:n=>`What kind of item is ${n}?`,
+ qTop:'Which of these has the highest value right now?',qRap:'Which one has the higher RAP?',qClose:n=>`What's ${n}'s value closest to?`,qRare:'Which one is marked Rare on Rolimons?',
+ exYear:(n,y)=>`${n} came out in ${y}.`,exFav:(n,f)=>`${n} has ${f} favorites.`,exStock:(n,q)=>`${n} was sold in a stock of ${q}.`,exVal:(n,v)=>`${n}: ${v} R$.`,
+ qPic:'Which Roblox game is this?',qDesc:'Which game\'s description is this?',qMaker:n=>`Who made ${n}?`,qVisits:'Which game has more visits?',qNow:'Which game has more players right now?',
+ qGOld:'Which game was made first?',qGYear:n=>`What year was ${n} made?`,qMax:n=>`How many players fit in one ${n} server?`,qLike:'Which game has the better like ratio?',
+ qGVis:n=>`About how many visits does ${n} have?`,qGenre:n=>`What genre is ${n} listed as?`,
+ made:(y,c,v)=>`Made in ${y} by ${c} · ${v} visits`,play:'Open on Roblox',visits:'visits',now:'playing now',likes:'likes',
+ exMax:(n,m)=>`${n} servers hold ${m} players.`,
+ n8:'Leaderboard',catG:'Old game',catI:'Old limited',catF:'Old Roblox',timeUp:'Time\'s up!',fast:'+1 speed bonus',
+ ogLadder:'Ranks',ogReview:'Your answers',ogShare:'Copy my rank',ogStats:(c,n)=>`${c} of ${n} right`,ogRules:'10 rounds · 20 seconds each · answer fast for a bonus',
+ connect:'Connect Roblox',cT:'Connect your Roblox account',cI:'Get on the leaderboard and see your inventory value. We only read public info: your name, avatar and Rolimons value.',
+ cUser:'Your Roblox username',cNext:'Next →',cNotFound:'No Roblox account with that name.',cErr:'Something went wrong. Try again.',
+ cSteps:['Open Roblox and go to Avatar.','Open Costumes and press Create (or "Save" your current look as a costume).','Name the costume exactly:','Come back here and press Check.'],
+ cWhy:'This proves the account is yours. You can delete the costume afterwards.',cCheck:'Check',cNo:'Couldn\'t find a costume with that name yet. Wait a few seconds after saving and try again.',
+ cBack:'← Different account',copy:'Copy',copied:'Copied',me:'Your profile',inv:'Inventory value',rap:'Inventory RAP',lbPts:'Points',lbVal:'Inventory value',lbOg:'OG score',
+ priv:'Inventory is private',logout:'Disconnect',close:'Close',lbT:'Leaderboard',lbI:'Connect your Roblox account to show up here.',lbEmpty:'No one here yet. Be the first!',
+ rankOf:(r,n)=>`#${r} of ${n}`,lbOff:'The leaderboard isn\'t online yet.',
+ n0:'Home',back:'← Home',n9:'Ranked',rkT:'Ranked',rkI:'The only mode that counts for the leaderboard. The server picks the limiteds and runs the clock, so every score is real.',
+ rkRules:['10 seconds per limited: is the real value over or under the number?','3 lives. A wrong answer, running out of time or leaving the page costs a life.','10 points per right answer, up to 5 more for answering fast.','The number gets closer to the real value the longer you last.','The board resets every Monday.'],
+ rkStart:'Start ranked run',rkNeed:'Connect your Roblox account to play ranked. It takes a minute.',rkScore:'Score',rkLeft:'You left the page, so that one counts as wrong.',
+ rkWas:v=>`Value: ${v} R$`,rkEnd:'Run over',rkWeek:'Best this week',rkAll:'All-time best',rkRank:(r,n)=>`#${r} of ${n} this week`,rkAgain:'Play again',rkBoard:'See the leaderboard',
+ rkErr:'Couldn\'t reach the server. Check your connection and try again.',rkLate:'Too slow!',lbWeek:'This week · Ranked',lbReset:t=>`Resets in ${t}`,lbPlay:'Play ranked',lbNone:'No ranked runs this week yet. Be the first!',
+ hTag:'Guess limited values, call trades and prove you\'re OG. Real Rolimons values, updated every hour.',hNews:'News',hVote:'Game of the day',hVoteQ:'Which classic is the best? Vote for today\'s pick.',hVoted:'Thanks for voting! You can change your vote until the day ends (UTC).',
+ hWin:(n,v)=>`Yesterday's winner: <b>${n}</b> · ${v} votes`,hModes:'Modes',hTop:'Top this week',hVotes:n=>`${n} vote${n===1?'':'s'}`,
+ hm:{ranked:'Race for the weekly leaderboard. 10 seconds a question.','over-under':'Is the value over or under the number?',which:'Pick the more valuable limited.',trade:'Is the trade a W or an L?',daily:'10 questions, the same for everyone. One try a day.',og:'Old games, old limiteds, old Roblox.',games:'Endless questions about well-known games.'}},
+tr:{tag:'Limited value oyunu',pts:'Puan',bestAll:'En iyi seri',n1:'Üstü mü altı mı',n2:'Hangisi değerli',n3:'W mi L mi trade',n4:'Günlük görev',n5:'Oyun bilgisi',n6:'Ne kadar OG\'sin?',n7:'Limited bilgisi',
+ d1:'Kolay',d2:'Orta',d3:'Zor',d4:'Uzman',d4s:'isim yok',uq1:'Trade chat\'te denen',value:'Value',demand:'Talep',
+ askV:'Gerçek <u>value</u> bunun üstünde mi, altında mı?',askR:'Bunun Rolimons value\'su yok. <u>RAP</u>\'i bunun üstünde mi, altında mı?',
+ over:'Üstü',under:'Altı',streak:'Seri',best:'En iyi',lives:'Can',limited:'Limited',by:'Fallens tarafından yapılmıştır',byRob:'Yapan: <b>Roblox</b>',
+ uaIntro:'3 canın var. Her doğru tahmin seriyi büyütür. Klavyede: ↑ üstü, ↓ altı.',uaAsk:'Üstü mü, altı mı?',uaExp:'Uzman modu: isim yok, sadece eşya. ',mystery:'Gizemli limited',
+ nextL:'Sıradaki limited →',restart:'Baştan başla →',off:(p,up)=>`Denen sayının %${p} ${up?'üstünde':'altında'}.`,over_:'Oyun bitti.',streakEnd:n=>`Serin: ${n}.`,
+ hgT:'Hangisi daha değerli?',hgq:'Seri uzadıkça fark azalır.',hgPick:'Daha değerli olana dokun. Klavye: ← sol, → sağ.',
+ more:(n,r)=>`${n} ${r} daha değerli.`,times:x=>`${x} kat`,next:'Sıradaki →',endAt:n=>`Seri ${n} ile bitti.`,
+ trT:'W mi L mi trade?',trq:'Soldakini verip sağdakini alıyorsun. Bu trade W mi?',give:'Verdiğin',get:'Aldığın',total:'Toplam',trAsk:'Senin için W mi L mi? Klavye: W ya da L.',
+ trRes:(d,w)=>w?`${d} value kazanırdın.`:`${d} value kaybederdin.`,nextT:'Sıradaki trade →',
+ right:'Doğru',qn:n=>`Soru ${n}`,nextQ:'Sıradaki soru →',zoom:'Uzaklaştır (−1 puan)',
+ live:'Canlı',ago:m=>m<2?'az önce güncellendi':m<60?`${m} dk önce güncellendi`:`${Math.round(m/60)} sa önce güncellendi`,
+ src:t=>`Value, RAP ve talep <a href="https://www.rolimons.com/items">Rolimons</a>'tan, saatte bir yenileniyor (son güncelleme ${t}). Resimler, oyunlar ve eşya bilgileri Roblox'tan.`,
+ f2:'Hayran yapımı. Roblox Corporation ya da Rolimons ile bağlantısı yok.',loading:'Yükleniyor…',fail:'Veri yüklenemedi. Sayfayı yenile.',join:'Discord sunucumuza katıl',
+ soundOn:'Ses açık',soundOff:'Ses kapalı',dem:['Talep yok','Berbat','Düşük','Normal','Yüksek','Muhteşem'],tr:['Düşüyor','Dengesiz','Sabit','Yükseliyor','Dalgalı'],
+ gqT:'Oyun bilgisi',gqI:'Bilinen Roblox oyunları hakkında bitmeyen sorular: resimler, yapımcılar, çıkış yılları ve açıklamalar.',
+ tqT:'Limited bilgisi',tqI:'Limited\'lar hakkında bitmeyen sorular: kısaltmalar, çıkış yılları, Limited U stokları, talep, favoriler.',
+ ogT:'Ne kadar OG\'sin?',ogI:'Eski oyunlar, eski limited\'lar ve eski Roblox hakkında 10 rastgele tur. Her seferinde farklı.',ogStart:'Teste başla',ogSee:'Rütbemi göster →',ogAgain:'Yeniden çöz',ogNext:'Sıradaki tur →',
+ ogScore:(s,m)=>`${m} puandan ${s} puan`,ranks:[['Yeni hesap','Daha yeni gelmişsin galiba.'],['Bacon Hair','Birkaç isim biliyorsun.'],['Müdavim','Epeydir buralardasın.'],['Veteran','Eski güzel günleri hatırlıyorsun.'],['Gerçek OG','Muhtemelen hâlâ Tix\'in vardı.']],
+ dT:'Günlük görev',dI:'10 soru, bugün herkes için aynı. Tek hak. Skorunu sunucuda paylaş.',dStart:'Bugünün görevini oyna',dDone:'Yarın yeni görev için gel.',
+ dNext:h=>`Yeni görev ${h} sonra.`,dShare:'Sonucumu kopyala',dCopied:'Kopyalandı!',dNum:n=>`Günlük #${n}`,dBest:'En iyi günlük skor',
+ qAcr:'Trade\'de bu kısaltma hangi limited için kullanılır?',qAcrN:'Trade\'de bu limited\'a ne denir?',qYear:n=>`${n} hangi yıl çıktı?`,qOlder:'Hangisi daha önce çıktı?',
+ qU:n=>`${n} Limited mı, Limited U mu?`,lim:'Limited',limU:'Limited U',exU:'Limited U eşyalar sınırlı ve numaralı stokla satıldı.',exL:'Düz Limited\'lar offsale olana kadar stok sınırı olmadan satıldı.',
+ qDem:'Rolimons\'ta hangisinin talebi daha yüksek?',qFav:'Hangisinin favorisi daha çok?',qStock:n=>`${n}'dan yaklaşık kaç tane var?`,qType:n=>`${n} ne tür bir eşya?`,
+ qTop:'Bunlardan hangisinin value\'su şu an en yüksek?',qRap:'Hangisinin RAP\'i daha yüksek?',qClose:n=>`${n}'un value'su hangisine en yakın?`,qRare:'Rolimons\'ta hangisi Rare olarak işaretli?',
+ exYear:(n,y)=>`${n} ${y} yılında çıktı.`,exFav:(n,f)=>`${n}: ${f} favori.`,exStock:(n,q)=>`${n} ${q} stokla satıldı.`,exVal:(n,v)=>`${n}: ${v} R$.`,
+ qPic:'Bu hangi Roblox oyunu?',qDesc:'Bu açıklama hangi oyunun?',qMaker:n=>`${n} oyununu kim yaptı?`,qVisits:'Hangi oyunun ziyareti daha çok?',qNow:'Şu an hangi oyunda daha çok oyuncu var?',
+ qGOld:'Hangi oyun daha önce yapıldı?',qGYear:n=>`${n} hangi yıl yapıldı?`,qMax:n=>`${n} sunucusuna kaç oyuncu sığar?`,qLike:'Hangi oyunun beğeni oranı daha iyi?',
+ qGVis:n=>`${n} oyununun yaklaşık kaç ziyareti var?`,qGenre:n=>`${n} hangi türde listeleniyor?`,
+ made:(y,c,v)=>`${y} yılında ${c} yaptı · ${v} ziyaret`,play:'Roblox\'ta aç',visits:'ziyaret',now:'şu an oynuyor',likes:'beğeni',
+ exMax:(n,m)=>`${n} sunucuları ${m} oyuncu alır.`,
+ n8:'Lider tablosu',catG:'Eski oyun',catI:'Eski limited',catF:'Eski Roblox',timeUp:'Süre doldu!',fast:'+1 hız bonusu',
+ ogLadder:'Rütbeler',ogReview:'Cevapların',ogShare:'Rütbemi kopyala',ogStats:(c,n)=>`${n} sorudan ${c} doğru`,ogRules:'10 tur · her tur 20 saniye · hızlı cevaba bonus',
+ connect:'Roblox\'u bağla',cT:'Roblox hesabını bağla',cI:'Lider tablosuna gir ve envanter value\'nu gör. Sadece herkese açık bilgileri okuyoruz: adın, avatarın ve Rolimons value\'n.',
+ cUser:'Roblox kullanıcı adın',cNext:'Devam →',cNotFound:'Bu isimde bir Roblox hesabı yok.',cErr:'Bir şeyler ters gitti. Tekrar dene.',
+ cSteps:['Roblox\'u aç ve Avatar\'a gir.','Kostümler\'i aç ve Oluştur\'a bas (ya da şu anki görünümünü kostüm olarak kaydet).','Kostümün adını tam olarak şöyle yaz:','Buraya dön ve Kontrol et\'e bas.'],
+ cWhy:'Bu, hesabın sana ait olduğunu kanıtlar. Sonra kostümü silebilirsin.',cCheck:'Kontrol et',cNo:'Bu isimde bir kostüm bulamadık. Kaydettikten sonra birkaç saniye bekleyip tekrar dene.',
+ cBack:'← Başka hesap',copy:'Kopyala',copied:'Kopyalandı',me:'Profilin',inv:'Envanter value',rap:'Envanter RAP',lbPts:'Puan',lbVal:'Envanter value',lbOg:'OG skoru',
+ priv:'Envanter gizli',logout:'Bağlantıyı kes',close:'Kapat',lbT:'Lider tablosu',lbI:'Burada görünmek için Roblox hesabını bağla.',lbEmpty:'Henüz kimse yok. İlk sen ol!',
+ rankOf:(r,n)=>`${n} kişiden #${r}`,lbOff:'Lider tablosu henüz açık değil.',
+ n0:'Ana sayfa',back:'← Ana sayfa',n9:'Yarış',rkT:'Yarış modu',rkI:'Lider tablosuna sayılan tek mod. Limited\'ları sunucu seçiyor ve süreyi sunucu tutuyor, yani her skor gerçek.',
+ rkRules:['Her limited için 10 saniye: gerçek value sayının üstünde mi altında mı?','3 canın var. Yanlış cevap, süre bitmesi ya da sayfadan çıkmak 1 can götürür.','Her doğru cevap 10 puan, hızlı cevaba 5 puana kadar bonus.','Dayandıkça sayı gerçek value\'ya yaklaşır, zorlaşır.','Tablo her pazartesi sıfırlanır.'],
+ rkStart:'Yarışa başla',rkNeed:'Yarış modu için Roblox hesabını bağla. Bir dakika sürer.',rkScore:'Skor',rkLeft:'Sayfadan çıktın, o soru yanlış sayıldı.',
+ rkWas:v=>`Value: ${v} R$`,rkEnd:'Yarış bitti',rkWeek:'Bu haftaki en iyin',rkAll:'Tüm zamanların en iyisi',rkRank:(r,n)=>`Bu hafta ${n} kişiden #${r}`,rkAgain:'Tekrar oyna',rkBoard:'Lider tablosuna bak',
+ rkErr:'Sunucuya ulaşılamadı. Bağlantını kontrol edip tekrar dene.',rkLate:'Çok yavaş!',lbWeek:'Bu hafta · Yarış',lbReset:t=>`${t} sonra sıfırlanır`,lbPlay:'Yarışa gir',lbNone:'Bu hafta henüz yarışan yok. İlk sen ol!',
+ hTag:'Limited value\'larını tahmin et, trade\'lere W mi L mi de, ne kadar OG olduğunu göster. Gerçek Rolimons value\'ları, saatte bir güncelleniyor.',hNews:'Duyurular',hVote:'Günün oyunu',hVoteQ:'Hangi klasik en iyisi? Bugünün seçimine oy ver.',hVoted:'Oy verdiğin için sağ ol! Gün bitene kadar (UTC) oyunu değiştirebilirsin.',
+ hWin:(n,v)=>`Dünün kazananı: <b>${n}</b> · ${v} oy`,hModes:'Modlar',hTop:'Bu haftanın en iyileri',hVotes:n=>`${n} oy`,
+ hm:{ranked:'Haftalık lider tablosu için yarış. Soru başına 10 saniye.','over-under':'Value sayının üstünde mi altında mı?',which:'Daha değerli limited\'ı seç.',trade:'Trade W mi L mi?',daily:'10 soru, herkese aynı. Günde tek hak.',og:'Eski oyunlar, eski limited\'lar, eski Roblox.',games:'Bilinen oyunlar hakkında bitmeyen sorular.'}}
+};
+
+let store={};
+try{store=JSON.parse(localStorage.getItem('wol')||'{}')}catch(e){}
+const S=Object.assign({tot:0,ua:0,hg:0,tr:0,diff:'orta',lang:'en',mute:false,og:null,daily:{},dbest:null},store);
+const L=()=>T[S.lang]||T.en;
+const loc=()=>S.lang==='tr'?'tr-TR':'en-US';
+const fmt=n=>Math.round(n).toLocaleString(loc());
+const compact=v=>new Intl.NumberFormat(loc(),{notation:'compact',maximumFractionDigits:1}).format(v);
+const dem=d=>L().dem[d+1]||'—';const trn=t=>t>=0?L().tr[t]||'':'';
+const save=()=>{try{localStorage.setItem('wol',JSON.stringify(S))}catch(e){};$('#tot').textContent=fmt(S.tot)};
+const addPts=n=>{S.tot+=n;save();const c=$('#totC');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')};
+
+/* ---------- sound: made in the browser ---------- */
+let AC=null,NOISE=null;
+const ac=()=>{if(S.mute)return null;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}};
+function out(c){const g=c.createGain();g.gain.value=.9;g.connect(c.destination);return g}
+function tone(f,t0,d,{type='sine',v=.1,f2=0,a=.005}={}){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+t0;
+ o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+ o.connect(g).connect(out(c));o.start(t);o.stop(t+d+.05)}
+function noise(t0,d,{v=.1,hp=2000,lp=12000}={}){const c=ac();if(!c)return;
+ if(!NOISE){NOISE=c.createBuffer(1,c.sampleRate*.5,c.sampleRate);const x=NOISE.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1}
+ const s=c.createBufferSource(),h=c.createBiquadFilter(),l=c.createBiquadFilter(),g=c.createGain(),t=c.currentTime+t0;
+ s.buffer=NOISE;h.type='highpass';h.frequency.value=hp;l.type='lowpass';l.frequency.value=lp;
+ g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(h).connect(l).connect(g).connect(out(c));s.start(t);s.stop(t+d+.05)}
+const bell=(f,t0,d,v)=>{tone(f,t0,d,{v});tone(f*2.76,t0,d*.5,{v:v*.35});tone(f*5.4,t0,d*.25,{v:v*.15})};
+const SFX={
+ click:()=>{tone(1800,0,.035,{type:'triangle',v:.05});noise(0,.02,{v:.04,hp:4000})},
+ coin:()=>{tone(988,0,.08,{type:'square',v:.05});tone(1319,.075,.42,{type:'square',v:.05});tone(2637,.075,.3,{v:.03})},
+ cash:()=>{noise(0,.06,{v:.12,hp:1500,lp:6000});tone(180,0,.06,{type:'triangle',v:.08,f2:90});
+  bell(2093,.07,.9,.07);bell(2637,.11,.8,.05);bell(3136,.15,.7,.04);
+  [0,.05,.1,.15,.2].forEach((t,i)=>noise(.18+t,.04,{v:.05,hp:5000+i*600}))},
+ lose:()=>{tone(392,0,.16,{type:'triangle',v:.12,f2:330});tone(277,.14,.35,{type:'triangle',v:.12,f2:196});noise(0,.08,{v:.03,hp:200,lp:900})},
+ over:()=>[392,349,311,262].forEach((f,i)=>tone(f,i*.17,.3,{type:'triangle',v:.1,f2:f*.97})),
+ tick:()=>tone(3200,0,.015,{type:'square',v:.012}),
+ zoom:()=>{noise(0,.22,{v:.06,hp:600,lp:3000});tone(300,0,.2,{v:.04,f2:700})},
+ fanfare:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.25,{type:'square',v:.045}));bell(2093,.45,1.1,.06);bell(2637,.5,1,.05)}};
+const play=k=>{try{SFX[k]&&SFX[k]()}catch(e){}};
+const winSound=streak=>play(streak&&streak%5===0?'cash':'coin');
+const sndIcon=()=>{const t=L();$('#snd').innerHTML=S.mute?'<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3V9Zm13.6 3 2.7-2.7 1.4 1.4-2.7 2.7 2.7 2.7-1.4 1.4-2.7-2.7-2.7 2.7-1.4-1.4 2.7-2.7-2.7-2.7 1.4-1.4 2.7 2.7Z"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3V9Zm12.5-2.5a7 7 0 0 1 0 11l-1.4-1.4a5 5 0 0 0 0-8.2l1.4-1.4Zm-2.8 2.8a3 3 0 0 1 0 5.4l-1.4-1.4a1 1 0 0 0 0-2.6l1.4-1.4Z"/></svg>';
+ $('#snd').setAttribute('aria-label',S.mute?t.soundOff:t.soundOn);$('#snd').title=S.mute?t.soundOff:t.soundOn};
+$('#snd').onclick=()=>{S.mute=!S.mute;save();sndIcon();play('click')};
+function countUp(el,to,pre=''){if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.innerHTML=pre+fmt(to);return}
+ const t0=performance.now(),d=550;let last=0;const step=n=>{const k=Math.min(1,(n-t0)/d),e=1-(1-k)**3;el.innerHTML=pre+fmt(to*e);
+ if(n-last>60&&k<1){play('tick');last=n}if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+
+/* ---------- data ---------- */
+let I=[],IV=[],IR=[],IA=[],IY=[],IU=[],G=[],GO=[],DATA_T=0;
+const worth=it=>it.v||it.r;
+const im=(src,alt='')=>`<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
+const ltag=it=>`<span class="ltag"><b>${L().limited.toUpperCase()}</b>${it.u?'<i>U</i>':''}</span>`;
+
+/* ---------- language ---------- */
+function srcLine(){const t=L();if(!DATA_T){$('#liveT').textContent=t.loading;return}
+ const m=Math.max(0,Math.round((Date.now()-DATA_T)/6e4));
+ $('#liveT').textContent=t.live+' · '+t.ago(m);$('#live').classList.toggle('on',m<180);
+ $('#src').innerHTML=t.src(new Date(DATA_T).toLocaleString(loc(),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}
+function applyLang(){
+ const t=L();document.documentElement.lang=S.lang;
+ document.querySelectorAll('[data-i]').forEach(e=>{if(typeof t[e.dataset.i]==='string')e.textContent=t[e.dataset.i]});
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===S.lang));
+ sndIcon();srcLine();save();
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{if(S.lang===b.dataset.l)return;S.lang=b.dataset.l;play('click');applyLang();route();acctRender();lbRender();rkRender();homeRender();if(I.length){ticker();uaRender();hgRender();trRender();QZ.forEach(q=>q.render())}});
+
+/* ---------- routing ---------- */
+// every mode has its own address: rolimiteds.pro/over-under, /ranked, ...
+const PATHS={home:'',ranked:'ranked','over-under':'over-under',which:'worth-more',trade:'trade',daily:'daily',og:'og',games:'game-quiz',leaderboard:'leaderboard'};
+const views=Object.keys(PATHS),BYPATH=Object.fromEntries(views.map(v=>[PATHS[v],v]));
+const NAMES=t=>({home:t.n0,ranked:t.n9,'over-under':t.n1,which:t.n2,trade:t.n3,daily:t.n4,og:t.n6,games:t.n5,leaderboard:t.n8});
+let cur='';
+const viewFromUrl=()=>{const h=location.hash.slice(1);if(views.includes(h))return h;const p=location.pathname.replace(/^\/+|\/+$/g,'').split('/').pop();return BYPATH[p]||'home'};
+const route=()=>{const h=viewFromUrl();
+ if(location.hash&&views.includes(location.hash.slice(1)))history.replaceState(null,'','/'+PATHS[h]);
+ if(cur==='ranked'&&h!=='ranked')rkLeave();const changed=cur&&cur!==h;cur=h;
+ views.forEach(v=>$('#v-'+v).classList.toggle('on',v===h));
+ $('#crumb').hidden=h==='home';$('#crumbT').textContent=NAMES(L())[h];$('#crumbLb').hidden=h==='leaderboard';
+ const n=NAMES(L())[h];document.title=h==='home'?'RoLimiteds':n+' · RoLimiteds';
+ if(changed){scrollTo(0,0);onView?.(h)}};
+const go=path=>{if(location.pathname!==path){history.pushState(null,'',path);route();play('click')}};
+addEventListener('popstate',route);addEventListener('hashchange',route);
+// links inside the site change the page without reloading it
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="/"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||a.target)return;e.preventDefault();go(a.getAttribute('href'))});
+
+function ticker(){
+ const top=IV.slice().sort((a,b)=>b.v-a.v).slice(0,20);
+ const h=top.map(it=>`<span>${esc(it.a||it.n)}${it.t===3?'<b class="up">▲</b>':it.t===0?'<b class="dn">▼</b>':''}<b>${RBX}${fmt(it.v)}</b></span>`).join('');
+ $('#tk').innerHTML=h+h;
+}
+
+/* ---------- over / under ---------- */
+const DIFF={kolay:[.45,.8],orta:[.2,.45],zor:[.07,.2],uzman:[.07,.2]};
+let ua={it:null,t:0,lives:3,streak:0,done:false,ok:false,last:[]};
+const nice=(t,v)=>{const p=10**Math.max(0,Math.floor(Math.log10(t))-1);let r=Math.round(t/p)*p;if(r===v)r+=p;return r};
+const hearts=()=>$('#uaH').innerHTML=[0,1,2].map(i=>`<i class="${i<ua.lives?'':'off'}"></i>`).join('');
+function uaNew(){
+ if(ua.lives<=0){ua.lives=3;ua.streak=0}
+ // two out of three rounds use items with a Rolimons value, the rest use RAP
+ const pool=R()<.67?IV:IR;let it;do{it=rnd(pool)}while(ua.last.includes(it.id));
+ ua.last=[...ua.last.slice(-80),it.id];
+ const [lo,hi]=DIFF[S.diff];const f=lo+R()*(hi-lo),w=worth(it);
+ ua={...ua,it,t:nice(R()<.5?w*(1+f):w*(1-f),w),done:false};
+ uaRender(true);
+}
+function uaRender(fresh){
+ const t=L(),it=ua.it;if(!it)return;const hide=S.diff==='uzman'&&!ua.done,w=worth(it);
+ $('#uaThumb').innerHTML=`<span class="idnum">#${esc(it.id)}</span>${im(it.i,hide?'':it.n)}${ltag(it)}`;
+ if(fresh){$('#uaThumb').classList.add('pop');setTimeout(()=>$('#uaThumb').classList.remove('pop'),200)}
+ $('#uaName').textContent=hide?t.mystery:it.n;
+ $('#uaBy').innerHTML=hide?'&nbsp;':(it.a?`<b>${esc(it.a)}</b> · `:'')+(ua.done?dem(it.d)+(trn(it.t)?' · '+trn(it.t):''):t.byRob)+(it.y&&!hide?' · '+it.y:'');
+ $('#uaT').innerHTML=RBX+fmt(ua.t);$('#uaVL').textContent=it.v?t.value:'Value (RAP)';
+ $('#uaAsk').innerHTML=it.v?t.askV:t.askR;
+ if(!ua.done){$('#uaV').textContent=it.v?'?':'—';$('#uaR').textContent='?';$('#uaD').textContent='?'}
+ else if(fresh!==false){$('#uaV').innerHTML=it.v?RBX+fmt(it.v):'—';$('#uaR').innerHTML=RBX+fmt(it.r);$('#uaD').textContent=dem(it.d)}
+ const r=$('#uaRes');
+ if(!ua.done){r.className='res';r.innerHTML=`<p>${(S.diff==='uzman'?t.uaExp:'')+(ua.streak||ua.lives<3?t.uaAsk:t.uaIntro)}</p>`;$('#uaNext').hidden=true}
+ else{const p=Math.abs(Math.round((w/ua.t-1)*100));
+  r.className='res '+(ua.ok?'ok':'no')+(fresh===false?(ua.ok?' pop':' shake'):'');
+  r.innerHTML=`<h3><span class="wl">${ua.ok?'W':'L'}</span>${it.v?t.value:'RAP'}: <span class="val">${fmt(w)} R$</span></h3><p>${t.off(p,w>ua.t)}</p>${ua.lives<=0?`<p style="margin-top:6px;color:var(--head)"><b>${t.over_}</b> ${t.streakEnd(ua.streak)}</p>`:''}`;
+  $('#uaNext').hidden=false;$('#uaNext').textContent=ua.lives<=0?t.restart:t.nextL}
+ $('#uaUp').disabled=$('#uaDown').disabled=ua.done;
+ $('#uaS').textContent=ua.streak;$('#uaB').textContent=S.ua;hearts();
+}
+function uaGuess(up){
+ if(ua.done||!ua.it)return;ua.done=true;const it=ua.it,w=worth(it);
+ ua.ok=up?w>ua.t:w<ua.t;
+ if(ua.ok){ua.streak++;addPts({kolay:1,orta:2,zor:3,uzman:5}[S.diff]);if(ua.streak>S.ua){S.ua=ua.streak;save()}}else ua.lives--;
+ uaRender(false);
+ countUp(it.v?$('#uaV'):$('#uaR'),w,RBX);if(it.v)$('#uaR').innerHTML=RBX+fmt(it.r);$('#uaD').textContent=dem(it.d);
+ setTimeout(()=>ua.ok?winSound(ua.streak):play(ua.lives<=0?'over':'lose'),560);
+ $('#uaNext').focus({preventScroll:true});
+}
+$('#uaUp').onclick=()=>uaGuess(true);$('#uaDown').onclick=()=>uaGuess(false);$('#uaNext').onclick=()=>{play('click');uaNew()};
+const diffBtns=()=>document.querySelectorAll('#diff button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===S.diff));
+document.querySelectorAll('#diff button').forEach(b=>b.onclick=()=>{play('click');S.diff=b.dataset.d;save();diffBtns();ua.streak=0;ua.lives=3;if(I.length)uaNew()});
+
+/* ---------- which is worth more ---------- */
+let hg={a:null,b:null,streak:0,done:false,k:-1,end:0};
+function hgNew(){
+ const r=Math.max(1.1,4-hg.streak*.3),pool=R()<.6?IV:IR;let a,c=[];
+ for(let k=0;k<200;k++){a=rnd(pool);c=pool.filter(x=>x.id!==a.id&&worth(x)!==worth(a)&&worth(x)/worth(a)<=r&&worth(a)/worth(x)<=r);if(c.length)break}
+ const b=rnd(c);[hg.a,hg.b]=R()<.5?[a,b]:[b,a];hg.done=false;hg.k=-1;
+ hgRender(true);
+}
+function hgRender(fresh){
+ const t=L();if(!hg.a)return;const its=[hg.a,hg.b];const win=worth(its[0])>worth(its[1])?0:1;
+ const card=(it,k)=>`<button class="tile${fresh?' pop':''}${hg.done?(k===win?' win':' lose'):''}" data-k="${k}"${hg.done?' disabled':''}><div class="thumb">${im(it.i,it.n)}${ltag(it)}</div><div class="nm">${esc(it.n)}</div><div class="pv"><span id="hv${k}">${RBX}${hg.done?fmt(worth(it)):'???'}</span><small>${it.v?t.value:'RAP'}</small></div></button>`;
+ $('#duel').innerHTML=card(its[0],0)+card(its[1],1);
+ $('#duel').querySelectorAll('.tile').forEach(p=>p.onclick=()=>hgPick(+p.dataset.k));
+ const r=$('#hgRes');
+ if(!hg.done){r.className='res';r.innerHTML=`<p>${t.hgPick}</p>`;$('#hgNext').hidden=true}
+ else{const ok=hg.k===win,ratio=worth(its[win])/worth(its[1-win]);
+  const pc=Math.round((ratio-1)*100),gap=ratio<1.5?(S.lang==='tr'?'%'+pc:pc+'%'):t.times(ratio.toFixed(1).replace('.',S.lang==='tr'?',':'.'));
+  r.className='res '+(ok?'ok':'no');
+  r.innerHTML=`<h3><span class="wl">${ok?'W':'L'}</span></h3><p>${t.more(`<span class="val">${esc(its[win].n)}</span>`,gap)}${ok?'':' '+t.endAt(hg.end)}</p>`;
+  $('#hgNext').hidden=false}
+ $('#hgS').textContent=hg.streak;$('#hgB').textContent=S.hg;
+}
+function hgPick(k){
+ if(hg.done)return;hg.done=true;hg.k=k;const win=worth(hg.a)>worth(hg.b)?0:1;const ok=k===win;
+ if(ok){hg.streak++;addPts(1+Math.floor(hg.streak/5));if(hg.streak>S.hg){S.hg=hg.streak;save()}}else{hg.end=hg.streak;hg.streak=0}
+ hgRender(false);countUp($('#hv0'),worth(hg.a),RBX);countUp($('#hv1'),worth(hg.b),RBX);
+ setTimeout(()=>ok?winSound(hg.streak):play('lose'),560);
+ $('#hgNext').focus({preventScroll:true});
+}
+$('#hgNext').onclick=()=>{play('click');hgNew()};
+
+/* ---------- W or L trade ---------- */
+let tr={give:[],get:[],streak:0,done:false,pick:null,end:0};
+const sumV=a=>a.reduce((s,x)=>s+x.v,0);
+function trNew(){
+ // the gap shrinks as the streak grows: from up to 60% down to about 6%
+ const span=Math.max(.06,.6-tr.streak*.05);
+ for(let k=0;k<400;k++){
+  const ng=1+Math.floor(R()*3),nr=1+Math.floor(R()*3);
+  const give=sample(IV,ng),gv=sumV(give);
+  const want=gv*(R()<.5?1+(.03+R()*span):1-(.03+R()*span)*.85);
+  const pool=IV.filter(x=>!give.includes(x)&&x.v<want);if(pool.length<nr)continue;
+  let get=[];
+  for(let j=0;j<40;j++){const c=sample(pool,nr);const cv=sumV(c);if(Math.abs(cv/want-1)<.12){get=c;break}}
+  if(!get.length)continue;const gt=sumV(get);if(Math.abs(gt/gv-1)<.03)continue;
+  tr={...tr,give,get,done:false,pick:null};trRender(true);return;
+ }
+}
+function trRender(fresh){
+ const t=L();if(!tr.give.length)return;const gv=sumV(tr.give),gt=sumV(tr.get),win=gt>gv;
+ const side=(list,h,tot)=>`<div class="side${fresh?' pop':''}"><h3>${h}</h3><div class="slots">${list.map(it=>`<div class="slot"><div class="thumb">${im(it.i,it.n)}${ltag(it)}</div><div class="nm">${esc(it.n)}</div><div class="pv">${RBX}${tr.done?fmt(it.v):'???'}</div></div>`).join('')}</div><div class="sum"><span>${t.total}</span>${RBX}${tr.done?fmt(tot):'???'}</div></div>`;
+ $('#trBox').innerHTML=side(tr.give,t.give,gv)+'<div class="swap">⇄</div>'+side(tr.get,t.get,gt);
+ const r=$('#trRes');
+ if(!tr.done){r.className='res';r.innerHTML=`<p>${t.trAsk}</p>`;$('#trNext').hidden=true}
+ else{const ok=tr.pick===win,pc=Math.round(Math.abs(gt/gv-1)*100);
+  r.className='res '+(ok?'ok':'no');
+  r.innerHTML=`<h3><span class="wl">${win?'W':'L'}</span>${fmt(gv)} → ${fmt(gt)} R$</h3><p>${t.trRes(fmt(Math.abs(gt-gv))+' R$ ('+(S.lang==='tr'?'%'+pc:pc+'%')+')',win)}${ok?'':' '+t.endAt(tr.end)}</p>`;
+  $('#trNext').hidden=false}
+ $('#trW').disabled=$('#trL').disabled=tr.done;$('#trS').textContent=tr.streak;$('#trB').textContent=S.tr;
+}
+function trPick(w){
+ if(tr.done||!tr.give.length)return;tr.done=true;tr.pick=w;const ok=w===(sumV(tr.get)>sumV(tr.give));
+ if(ok){tr.streak++;addPts(2+Math.floor(tr.streak/5));if(tr.streak>S.tr){S.tr=tr.streak;save()}}else{tr.end=tr.streak;tr.streak=0}
+ trRender(false);setTimeout(()=>ok?winSound(tr.streak):play('lose'),120);$('#trNext').focus({preventScroll:true});
+}
+$('#trW').onclick=()=>trPick(true);$('#trL').onclick=()=>trPick(false);$('#trNext').onclick=()=>{play('click');trNew()};
+
+/* ---------- question generators ----------
+   Each generator picks its items now and returns a function that builds the question
+   in the current language: {q, sub?, big?, pic?, zoom?, tiles?, opts:[{t,i?,sub?}], a, ex?, link?, pts?} */
+const yearOpts=y=>shuf([y,...sample([-4,-3,-2,-1,1,2,3,4].map(d=>y+d).filter(v=>v>=2006&&v<=2026),3)]);
+const niceN=n=>{const p=10**Math.max(0,Math.floor(Math.log10(Math.max(1,n)))-1);return Math.round(n/p)*p};
+const magOpts=n=>{const f=sample([.08,.25,.4,2.5,4,10],3);return shuf([n,...f.map(k=>niceN(n*k))])};
+const two=(pool,ok)=>{for(let k=0;k<80;k++){const a=rnd(pool),b=rnd(pool);if(a!==b&&ok(a,b))return R()<.5?[a,b]:[b,a]}return null};
+const four=(pool,it,key)=>{const w=sample(pool.filter(x=>x!==it&&(!key||key(x)!==key(it))),12);const out=[],seen=new Set([key?key(it):it]);for(const x of w){const k=key?key(x):x;if(!seen.has(k)){seen.add(k);out.push(x)}if(out.length===3)break}return out.length===3?shuf([it,...out]):null};
+const gameLink=g=>`https://www.roblox.com/games/${encodeURIComponent(g.p)}`;
+const itemLink=it=>`https://www.rolimons.com/item/${encodeURIComponent(it.id)}`;
+const GEN={
+ acr(){const it=rnd(IA);const o=four(IA,it,x=>x.a.toLowerCase());if(!o)return null;
+  return t=>({q:t.qAcr,big:`<span class="acr">${esc(it.a)}</span>`,opts:o.map(x=>({t:x.n,i:x.i})),a:o.indexOf(it),ex:`${it.a} = ${it.n}`,link:itemLink(it)})},
+ acrN(){const it=rnd(IA);const o=four(IA,it,x=>x.a.toLowerCase());if(!o)return null;
+  return t=>({q:t.qAcrN,pic:it.i,sub:it.n,opts:o.map(x=>({t:x.a})),a:o.indexOf(it),ex:`${it.a} = ${it.n}`,link:itemLink(it)})},
+ iYear(pool=IY){const it=rnd(pool);const o=yearOpts(it.y);
+  return t=>({q:t.qYear(it.n),pic:it.i,opts:o.map(String).map(x=>({t:x})),a:o.indexOf(it.y),ex:t.exYear(it.n,it.y),link:itemLink(it)})},
+ iOlder(pool=IY){const p=two(pool,(a,b)=>a.y!==b.y);if(!p)return null;const a=p[0].y<p[1].y?0:1;
+  return t=>({q:t.qOlder,tiles:1,opts:p.map(x=>({t:x.n,i:x.i,sub:String(x.y)})),a,ex:t.exYear(p[a].n,p[a].y)})},
+ iU(){const it=R()<.5?rnd(IU):rnd(IY.filter(x=>!x.u));
+  return t=>({q:t.qU(it.n),pic:it.i,opts:[{t:t.lim},{t:t.limU}],a:it.u?1:0,ex:(it.u?t.exU:t.exL)+(it.u&&it.q?' '+t.exStock(it.n,fmt(it.q)):''),link:itemLink(it)})},
+ iDem(){const p=two(I.filter(x=>x.d>=0),(a,b)=>Math.abs(a.d-b.d)>=2);if(!p)return null;const a=p[0].d>p[1].d?0:1;
+  return t=>({q:t.qDem,tiles:1,opts:p.map(x=>({t:x.n,i:x.i,sub:dem(x.d)})),a})},
+ iType(){const it=rnd(I.filter(x=>TYPES[x.ty]));const ks=shuf([it.ty,...sample(Object.keys(TYPES).map(Number).filter(k=>k!==it.ty),3)]);
+  return t=>({q:t.qType(it.n),pic:it.i,opts:ks.map(k=>({t:TYPES[k][S.lang==='tr'?1:0]})),a:ks.indexOf(it.ty),link:itemLink(it)})},
+ iTop(){const it=rnd(IV.filter(x=>x.v>5e4));const o=four(IV.filter(x=>x.v<it.v*.85&&x.v>it.v*.2),it);if(!o)return null;
+  return t=>({q:t.qTop,opts:o.map(x=>({t:x.n,i:x.i})),a:o.indexOf(it),ex:o.slice().sort((a,b)=>b.v-a.v).map(x=>`${x.n}: ${fmt(x.v)}`).join(' · ')})},
+ iRap(){const p=two(I,(a,b)=>Math.max(a.r,b.r)/Math.min(a.r,b.r)>1.3);if(!p)return null;const a=p[0].r>p[1].r?0:1;
+  return t=>({q:t.qRap,tiles:1,opts:p.map(x=>({t:x.n,i:x.i,sub:fmt(x.r)+' R$'})),a})},
+ iClose(){const it=rnd(IV);const o=magOpts(niceN(it.v));const a=o.indexOf(niceN(it.v));
+  return t=>({q:t.qClose(it.n),pic:it.i,opts:o.map(x=>({t:fmt(x)+' R$'})),a,ex:t.exVal(it.n,fmt(it.v)),link:itemLink(it)})},
+ // games
+ gPic(pool=G){const g=rnd(pool);const o=four(pool,g,x=>x.n);if(!o)return null;const fx=25+R()*50,fy=25+R()*50;
+  return t=>({q:t.qPic,pic:g.i,zoom:1,fx,fy,opts:o.map(x=>({t:x.n})),a:o.indexOf(g),pts:3,ex:t.made(g.y,g.c,compact(g.v)),link:gameLink(g)})},
+ gDesc(pool=G){for(let k=0;k<20;k++){const g=rnd(pool);let d=g.ds.replace(/\s+/g,' ');
+   for(const w of g.n.split(/\s+/).filter(w=>w.length>2))d=d.replace(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),'▇▇▇');
+   d=d.replace(/https?:\S+/g,'').trim();if(d.length<40)continue;d=d.length>240?d.slice(0,230).replace(/\s\S*$/,'')+'…':d;
+   const o=four(pool,g,x=>x.n);if(!o)return null;
+   return t=>({q:t.qDesc,big:`<div class="quote">“${esc(d)}”</div>`,opts:o.map(x=>({t:x.n,i:x.i})),a:o.indexOf(g),link:gameLink(g)})}return null},
+ gMaker(pool=G){const g=rnd(pool.filter(x=>x.c));const o=four(G.filter(x=>x.c),g,x=>x.c.toLowerCase());if(!o)return null;
+  return t=>({q:t.qMaker(g.n),pic:g.i,opts:o.map(x=>({t:x.c})),a:o.indexOf(g),ex:t.made(g.y,g.c,compact(g.v)),link:gameLink(g)})},
+ gVisits(pool=G){const p=two(pool,(a,b)=>Math.max(a.v,b.v)/Math.min(a.v,b.v)>1.5);if(!p)return null;const a=p[0].v>p[1].v?0:1;
+  return t=>({q:t.qVisits,tiles:1,opts:p.map(x=>({t:x.n,i:x.i,sub:compact(x.v)+' '+t.visits})),a})},
+ gOlder(pool=G){const p=two(pool,(a,b)=>a.y!==b.y);if(!p)return null;const a=p[0].y<p[1].y?0:1;
+  return t=>({q:t.qGOld,tiles:1,opts:p.map(x=>({t:x.n,i:x.i,sub:String(x.y)})),a})},
+ gYear(pool=G){const g=rnd(pool);const o=yearOpts(g.y);
+  return t=>({q:t.qGYear(g.n),pic:g.i,opts:o.map(x=>({t:String(x)})),a:o.indexOf(g.y),ex:t.made(g.y,g.c,compact(g.v)),link:gameLink(g)})},
+ fact(pool=QS){const f=rnd(pool);const o=shuf([0,1,2,3]);return t=>{const q=f[S.lang]||f.en;return {q:q[0],opts:o.map(i=>({t:q[1][i]})),a:o.indexOf(0),ex:q[2]}}}
+};
+// weighted lists of generators per mode
+// only things a real fan can know: no live player counts, server sizes, like ratios or favorite counts
+const ITEM_GENS=[['acr',3],['acrN',2],['iYear',2],['iOlder',2],['iU',2],['iDem',2],['iType',1],['iTop',2],['iRap',1],['iClose',2],['fact',2]];
+const GAME_GENS=[['gPic',4],['gDesc',2],['gMaker',2],['gVisits',1],['gOlder',2],['gYear',2]];
+function pickGen(list,args){const tot=list.reduce((s,x)=>s+x[1],0);
+ for(let k=0;k<30;k++){let r=R()*tot,name;for(const [n,w] of list){r-=w;if(r<=0){name=n;break}}name=name||list[0][0];
+  try{const f=GEN[name](...(args?.[name]||[]));if(f){f.g=name;return f}}catch(e){}}
+ const f=GEN.fact(...(args?.fact||[]));f.g='fact';return f;
+}
+
+/* ---------- static Roblox facts (also used by the OG test) ---------- */
+const QS=[
+ {og:1,en:['What was Roblox called during early development?',['DynaBlocks','BlockLand','Goblox','BuildWorld'],'It started as DynaBlocks in 2004.'],tr:['Roblox\'un geliştirme dönemindeki ilk adı neydi?',['DynaBlocks','BlockLand','Goblox','BuildWorld'],'2004\'te DynaBlocks adıyla başladı.']},
+ {og:1,en:['What year did Roblox officially launch?',['2006','2004','2008','2010'],'Beta ran 2004–2005, full launch in 2006.'],tr:['Roblox resmen hangi yıl çıktı?',['2006','2004','2008','2010'],'Beta 2004–2005, resmi çıkış 2006.']},
+ {og:1,en:['What was Roblox\'s second currency, removed in 2016?',['Tix','Bux','Gems','Tokens'],'Tickets (Tix) went away in April 2016.'],tr:['Roblox\'un 2016\'da kaldırılan ikinci para birimi neydi?',['Tix','Bux','Gem','Token'],'Tix (Tickets) Nisan 2016\'da kaldırıldı.']},
+ {og:1,en:['What replaced Builders Club in 2019?',['Roblox Premium','Roblox Plus','Robux Pass','Outrageous Club'],'BC, TBC and OBC were folded into Premium in 2019.'],tr:['Builders Club\'ın yerini 2019\'da ne aldı?',['Roblox Premium','Roblox Plus','Robux Pass','Outrageous Club'],'BC, TBC ve OBC 2019\'da Premium oldu.']},
+ {og:1,en:['What were the three Builders Club tiers?',['BC, TBC, OBC','Bronze, Silver, Gold','Basic, Plus, Ultra','BC, PBC, MBC'],'Builders Club, Turbo Builders Club and Outrageous Builders Club.'],tr:['Builders Club\'ın üç seviyesi neydi?',['BC, TBC, OBC','Bronz, Gümüş, Altın','Basic, Plus, Ultra','BC, PBC, MBC'],'Builders Club, Turbo Builders Club ve Outrageous Builders Club.']},
+ {og:1,en:['Why was the classic "oof" death sound replaced in 2022?',['A licensing dispute','Players complained','The file got corrupted','The new engine didn\'t support it'],'A dispute over the rights to the sound led to the swap.'],tr:['Klasik "oof" sesi 2022\'de neden değişti?',['Lisans anlaşmazlığı','Oyuncular şikâyet etti','Dosya bozuldu','Yeni motor desteklemedi'],'Sesin hakları üzerindeki anlaşmazlık yüzünden değişti.']},
+ {og:1,en:['What was Roblox\'s yearly player-voted award show called?',['Bloxy Awards','Robby Awards','Builder Awards','Blox Oscars'],'The Bloxys were voted on by the community.'],tr:['Roblox\'un oyuncu oylu yıllık ödül töreni neydi?',['Bloxy Awards','Robby Awards','Builder Awards','Blox Oscars'],'Bloxy\'ler topluluk oylarıyla verilirdi.']},
+ {og:1,en:['The classic Egg Hunt event lines up with which holiday?',['Easter','Halloween','Christmas','Summer break'],'Egg Hunt was the Easter event.'],tr:['Klasik Egg Hunt hangi bayrama denk gelir?',['Paskalya','Cadılar Bayramı','Yılbaşı','Yaz tatili'],'Egg Hunt Paskalya etkinliğiydi.']},
+ {og:1,en:['When were Guest accounts removed?',['2017','2014','2019','2021'],'Guests went away in 2017.'],tr:['Misafir (Guest) hesapları ne zaman kaldırıldı?',['2017','2014','2019','2021'],'Guest 2017\'de kaldırıldı.']},
+ {og:1,en:['What year did co-founder Erik Cassel pass away?',['2013','2010','2016','2008'],'Erik Cassel died in 2013.'],tr:['Kurucu ortak Erik Cassel hangi yıl vefat etti?',['2013','2010','2016','2008'],'Erik Cassel 2013\'te vefat etti.']},
+ {og:1,en:['Which classic character is Roblox\'s best-known old mascot?',['Builderman','Noob','John Doe','Bacon Hair'],'Builderman was founder David Baszucki\'s character.'],tr:['Roblox\'un en bilinen eski maskotu kim?',['Builderman','Noob','John Doe','Bacon Hair'],'Builderman, kurucu Baszucki\'nin karakteriydi.']},
+ {og:1,en:['What was the old way to make places, before Team Create?',['Building alone in Roblox Studio','Using the website editor','Only with Builders Club','Through the Roblox app'],'Team Create arrived in 2015; before that you built alone.'],tr:['Team Create gelmeden önce oyunlar nasıl yapılırdı?',['Studio\'da tek başına','Web sitesindeki editörle','Sadece Builders Club ile','Roblox uygulamasıyla'],'Team Create 2015\'te geldi; öncesinde tek başına yapılırdı.']},
+ {og:1,en:['Where did your Robux and Tix used to come from every day with Builders Club?',['A daily stipend','Daily login chests','Selling hats','Group payouts'],'BC members got a daily Robux stipend.'],tr:['Builders Club\'la her gün gelen Robux neydi?',['Günlük harçlık (stipend)','Günlük giriş sandığı','Şapka satışı','Grup ödemesi'],'BC üyeleri her gün Robux harçlığı alırdı.']},
+ {og:1,en:['What did the old Roblox "Tix" icon look like?',['A gold ticket','A green dollar','A blue gem','A red star'],'Tix were gold tickets.'],tr:['Eski Tix simgesi neye benzerdi?',['Altın bilet','Yeşil dolar','Mavi taş','Kırmızı yıldız'],'Tix altın renkli biletlerdi.']},
+ {en:['Who founded Roblox?',['David Baszucki and Erik Cassel','Builderman and Telamon','Stickmasterluke and Shedletsky','Clockwork and Merely'],'Baszucki and Cassel started it in 2004.'],tr:['Roblox\'u kimler kurdu?',['David Baszucki ve Erik Cassel','Builderman ve Telamon','Stickmasterluke ve Shedletsky','Clockwork ve Merely'],'Baszucki ve Cassel 2004\'te kurdu.']},
+ {en:['What do you need to be able to trade?',['Premium','An account over 13','A verified phone','At least one limited'],'Trading is a Premium feature.'],tr:['Trade yapabilmek için ne gerekir?',['Premium','13 yaş üstü hesap','Doğrulanmış telefon','En az 1 limited'],'Trade Premium üyelere açık.']},
+ {en:['If you add Robux to a trade, how much does Roblox take?',['30%','10%','20%','50%'],'Robux added to trades is taxed 30%.'],tr:['Trade\'e Robux eklersen Roblox ne kadar keser?',['%30','%10','%20','%50'],'Trade\'e eklenen Robux\'tan %30 kesilir.']},
+ {en:['What does RAP stand for?',['Recent Average Price','Rare Asset Price','Roblox Auction Price','Real Approximate Profit'],'RAP is the average of recent sales.'],tr:['RAP neyin kısaltması?',['Recent Average Price','Rare Asset Price','Roblox Auction Price','Real Approximate Profit'],'RAP, son satışların ortalamasıdır.']},
+ {en:['What does "projected" mean on Rolimons?',['Its RAP has been pumped up artificially','Its value is about to rise','It\'s going offsale soon','It\'s almost out of stock'],'A projected item\'s RAP was pushed above what it\'s really worth.'],tr:['Rolimons\'ta "projected" ne demek?',['RAP\'i yapay olarak şişirilmiş','Value\'su yükselecek','Yakında offsale olacak','Stoku bitmek üzere'],'Projected item\'ın RAP\'i gerçek değerinin üstüne şişirilmiştir.']},
+ {en:['What\'s the top level on Rolimons\' demand scale?',['Amazing','High','Insane','Legendary'],'Terrible, Low, Normal, High, Amazing.'],tr:['Rolimons talep ölçeğinin en üst seviyesi hangisi?',['Amazing','High','Insane','Legendary'],'Terrible, Low, Normal, High, Amazing.']},
+ {en:['What does the U in "Limited U" mean?',['Unique: serial numbered, limited stock','Ultra: the rarest tier','UGC: user-made','Unlimited stock'],'Limited U items sell in a fixed, numbered quantity.'],tr:['"Limited U"daki U ne demek?',['Unique: seri numaralı, sınırlı stok','Ultra: en nadir seviye','UGC: kullanıcı yapımı','Sınırsız stok'],'Limited U item\'lar sınırlı ve numaralı satılır.']},
+ {en:['When you sell a limited, how much does the seller keep?',['70%','90%','50%','100%'],'The marketplace takes 30%.'],tr:['Limited satınca satıcıya ne kadar kalır?',['%70','%90','%50','%100'],'Pazar %30 keser.']},
+ {en:['What language are Roblox games scripted in?',['Luau','Python','C#','JavaScript'],'Luau is Roblox\'s language, derived from Lua.'],tr:['Roblox oyunları hangi dille yazılır?',['Luau','Python','C#','JavaScript'],'Luau, Lua\'dan türetilmiş Roblox dilidir.']},
+ {en:['How many body parts does an R15 avatar have?',['15','6','12','20'],'That\'s where the name comes from; R6 has 6.'],tr:['R15 avatar kaç vücut parçasından oluşur?',['15','6','12','20'],'Adı buradan gelir; R6\'da 6 parça var.']},
+ {en:['How much does the Headless Horseman bundle cost?',['31,000 Robux','17,000 Robux','50,000 Robux','25,000 Robux'],'Headless is 31,000; Korblox Deathspeaker is 17,000.'],tr:['Headless Horseman paketi kaç Robux?',['31.000 Robux','17.000 Robux','50.000 Robux','25.000 Robux'],'Headless 31.000, Korblox Deathspeaker 17.000.']},
+ {en:['What year did Roblox list on the NYSE (RBLX)?',['2021','2019','2020','2023'],'A direct listing in March 2021.'],tr:['Roblox hangi yıl borsaya (NYSE: RBLX) açıldı?',['2021','2019','2020','2023'],'Mart 2021\'de doğrudan listelendi.']},
+ {en:['Roughly how long was the big October 2021 outage?',['3 days','6 hours','1 week','12 hours'],'About 73 hours.'],tr:['Ekim 2021\'deki büyük kesinti yaklaşık ne kadar sürdü?',['3 gün','6 saat','1 hafta','12 saat'],'Yaklaşık 73 saat.']},
+ {en:['What\'s the system that lets creators make their own limiteds?',['UGC Limiteds','Creator Drops','Avatar Mint','Collectible Studio'],'UGC Limiteds arrived in 2023.'],tr:['Kullanıcıların kendi limited\'ını yapabildiği sistemin adı?',['UGC Limiteds','Creator Drops','Avatar Mint','Collectible Studio'],'UGC Limiteds 2023\'te geldi.']}
+];
+const QOG=QS.filter(q=>q.og);
+
+/* ---------- shared quiz screen ---------- */
+const QZ=[];
+function Quiz(box,{intro,next,rounds=0,onEnd,head,timer=0}){
+ const st={qf:null,Q:null,done:false,pick:-1,step:0,ok:0,n:0,res:[],hist:[],pts:0,max:0,started:!intro,finished:false,bonus:false};
+ const self={st,render,start,box};QZ.push(self);
+ let tmr=0,t0=0;
+ function start(){Object.assign(st,{ok:0,n:0,res:[],hist:[],pts:0,max:0,finished:false,started:true});self.onStart?.();if(st.started)ask()}
+ // skip questions already asked this session (same question and same answer)
+ const seen=new Set();
+ function ask(){let f;for(let k=0;k<12;k++){f=next(st.n);const Q=f(T.en),key=Q.q+'|'+Q.opts[Q.a]?.t;if(!seen.has(key)||k===11){seen.add(key);break}}
+  st.qf=f;st.done=false;st.pick=-1;st.step=0;st.bonus=false;render(true);
+  if(timer){clearTimeout(tmr);t0=performance.now();tmr=setTimeout(()=>pick(-1),timer*1000)}}
+ function render(fresh){
+  const t=L();
+  if(!st.started){box.innerHTML=intro(t);box.querySelector('[data-go]')?.addEventListener('click',()=>{play('click');start()});self.onRender?.();return}
+  if(st.finished){box.innerHTML=onEnd(t,st);box.querySelector('[data-go]')?.addEventListener('click',()=>{play('click');start()});self.afterEnd?.();self.onRender?.();return}
+  if(!st.qf)return;const Q=st.qf(t);st.Q=Q;
+  let h=`<div class="qhead">${head(t,st,st.qf)}</div>`;
+  if(rounds)h+=`<div class="prog">${Array.from({length:rounds},(_,i)=>`<i class="${st.res[i]===true?'ok':st.res[i]===false?'no':i===st.n?'cur':''}"></i>`).join('')}</div>`;
+  if(timer&&!st.done){const left=Math.max(0,timer-(performance.now()-t0)/1000);h+=`<div class="timer"><i style="transform:scaleX(${fresh?1:left/timer});transition:transform ${fresh?timer:left}s linear"></i></div>`}
+  const opt=(o,k)=>`<button class="opt${st.done?(k===Q.a?' ok':k===st.pick?' no':''):''}" data-k="${k}"${st.done?' disabled':''}>${o.i?im(o.i):''}<span>${esc(o.t)}</span><kbd>${k+1}</kbd></button>`;
+  const qtext=`<div class="qbig">${esc(Q.q)}</div>${Q.sub?`<p class="qsub">${esc(Q.sub)}</p>`:''}${Q.big||''}`;
+  if(Q.tiles){
+   h+=`<div class="qbig" style="text-align:center">${esc(Q.q)}</div><div class="qtiles">${Q.opts.map((o,k)=>`<button class="tile${st.done?(k===Q.a?' win':' lose'):''}" data-k="${k}"${st.done?' disabled':''}><div class="thumb">${im(o.i,o.t)}</div><div class="nm">${esc(o.t)}</div><div class="pv">${st.done?esc(o.sub):'???'}</div></button>`).join('')}</div>`;
+  }else if(Q.pic){
+   const z=Q.zoom&&!st.done?[2.8,1.8,1][st.step]:1;
+   h+=`<div class="qwrap"><div class="pic">${im(Q.pic)}</div><div>${qtext}<div class="opts">${Q.opts.map(opt).join('')}</div>${Q.zoom&&!st.done?`<div class="row"><button class="b sec" data-zoom${st.step>=2?' disabled':''}>${t.zoom}</button></div>`:''}</div></div>`;
+   h=h.replace('<div class="pic"><img',`<div class="pic"><img style="transform:scale(${z});transform-origin:${Q.fx||50}% ${Q.fy||50}%"`);
+  }else h+=qtext+`<div class="opts">${Q.opts.map(opt).join('')}</div>`;
+  if(st.done){const ok=st.pick===Q.a;
+   h+=`<p class="expl"><span class="wl ${ok?'ok':'no'}">${ok?'W':'L'}</span> ${st.pick<0?`<b>${t.timeUp}</b> `:''}${ok&&st.bonus?`<b>${t.fast}</b> · `:''}${esc(Q.ex||(ok?'':Q.opts[Q.a].t))}${Q.link?` · <a href="${esc(Q.link)}" target="_blank" rel="noopener">${Q.link.includes('roblox.com')?t.play:'Rolimons'}</a>`:''}</p>
+   <button class="b go" data-next style="margin-top:12px">${rounds&&st.n>=rounds?(self.lastLabel?.(t)||t.next):(rounds?t.next:t.nextQ)}</button>`}
+  box.innerHTML=h;
+  box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+  const z=box.querySelector('[data-zoom]');if(z)z.onclick=()=>{if(st.step<2){st.step++;play('zoom');render()}};
+  const nx=box.querySelector('[data-next]');if(nx){nx.onclick=go;if(!fresh)nx.focus({preventScroll:true})}
+  self.onRender?.();
+ }
+ function pick(k){
+  if(st.done||!st.Q)return;clearTimeout(tmr);const Q=st.Q;st.done=true;st.pick=k;const ok=k===Q.a;
+  let p=Math.max(1,(Q.pts||1)-st.step);
+  if(ok&&timer&&(performance.now()-t0)/1000<timer*.4){p++;st.bonus=true}
+  st.max+=(Q.pts||1)+(timer?1:0);st.res[st.n]=ok;st.n++;if(ok){st.ok++;st.pts+=p;addPts(p)}
+  st.hist.push({q:Q.q,you:k>=0?Q.opts[k].t:'—',right:Q.opts[Q.a].t,ok});
+  self.onPick?.(ok);ok?winSound(st.ok):play('lose');render();
+ }
+ function go(){play('click');if(rounds&&st.n>=rounds){st.finished=true;render()}else ask()}
+ self.pickKey=k=>{if(!st.done&&st.Q&&k>=0&&k<st.Q.opts.length)pick(k);else if(st.done)go()};
+ return self;
+}
+
+/* game quiz: endless */
+const counter=(t,st)=>`<span class="cnt"><span>${t.right}</span> <b>${st.ok}</b> / <b>${st.n}</b></span>`;
+const gq=Quiz($('#gqBox'),{next:()=>pickGen(GAME_GENS),head:(t,st)=>`<div><h2 class="t">${t.gqT}</h2><p class="lead" style="margin:0">${t.gqI}</p></div>`+counter(t,st)});
+
+/* how OG are you: old games, old limiteds and old Roblox, 10 timed rounds */
+const OG_GENS=[['gPic',3],['gOlder',2],['gYear',2],['gMaker',2],['gVisits',1],['iYear',2],['iOlder',2],['iU',1],['fact',3]];
+const TIERS=[0,30,50,70,88];
+const tierOf=p=>TIERS.reduce((r,v,i)=>p>=v?i:r,0);
+let OGA={};
+$('#ogBox').innerHTML='<div class="ogtop"><h2 id="ogH"></h2><span class="cnt" id="ogC"></span></div><div class="ogin" id="ogIn"></div>';
+const catOf=(t,f)=>{const g=f?.g||'';return g==='fact'?`<span class="cat fact">${t.catF}</span>`:g[0]==='i'?`<span class="cat item">${t.catI}</span>`:`<span class="cat">${t.catG}</span>`};
+const ladder=(t,cur)=>`<div class="ladder">${t.ranks.map(([n,s],i)=>`<div class="step${i===cur?' got':''}"><i class="tier t${i}">${i+1}</i><div><b>${n}</b><br><small>${s}</small></div><span>${TIERS[i]}%+</span></div>`).reverse().join('')}</div>`;
+const og=Quiz($('#ogIn'),{rounds:10,timer:20,
+ intro:t=>`<div class="intro"><h2>${t.ogT}</h2><p>${t.ogI}</p><p><b>${t.ogRules}</b></p>${S.og!=null?`<p>${t.best}: <b>${S.og}%</b></p>`:''}<button class="b go" data-go style="max-width:420px;justify-self:center">${t.ogStart}</button><h3 style="margin:10px 0 0;color:var(--head)">${t.ogLadder}</h3>${ladder(t,S.og!=null?tierOf(S.og):-1)}</div>`,
+ next:()=>pickGen(OG_GENS,OGA),
+ head:(t,st,f)=>catOf(t,f)+`<span class="cnt">${st.n+(og.st.done?0:1)} / 10</span>`,
+ onEnd:(t,st)=>{const p=Math.round(st.pts/Math.max(1,st.max)*100),ri=tierOf(p),[rk,rs]=t.ranks[ri];
+  return `<div class="rcard pop"><div class="tier t${ri}">${p}%</div><h3>${rk}</h3><p class="lead" style="margin:0">${rs} ${t.ogStats(st.ok,st.n)} · ${t.ogScore(st.pts,st.max)}</p></div>
+   <div class="row" style="max-width:560px;margin:14px auto 0"><button class="b go" data-go>${t.ogAgain}</button><button class="b sec" id="ogShare">${t.ogShare}</button></div>
+   <h3 style="color:var(--head);margin:22px 0 0">${t.ogReview}</h3><div class="rev">${st.hist.map(h=>`<div><span class="wl ${h.ok?'ok':'no'}">${h.ok?'W':'L'}</span><span>${esc(h.q)}</span><small>${h.ok?esc(h.right):`${esc(h.you)} → <b>${esc(h.right)}</b>`}</small></div>`).join('')}</div>
+   <h3 style="color:var(--head);margin:22px 0 10px">${t.ogLadder}</h3>${ladder(t,ri)}`}});
+og.lastLabel=t=>t.ogSee;
+og.onRender=()=>{const t=L();$('#ogH').textContent=t.ogT;$('#ogC').innerHTML=og.st.started&&!og.st.finished?`${t.pts} <b>${og.st.pts}</b>`:S.og!=null?`${t.best} <b>${S.og}%</b>`:'OG'};
+og.afterEnd=()=>{const st=og.st,t=L(),p=Math.round(st.pts/Math.max(1,st.max)*100);
+ const b=$('#ogShare');if(b)b.onclick=async()=>{const txt=`RoLimiteds · ${t.ogT} ${p}% · ${t.ranks[tierOf(p)][0]}\n${st.res.map(x=>x?'🟩':'🟥').join('')}\n${location.origin}/og`;try{await navigator.clipboard.writeText(txt);b.textContent=t.copied;play('coin')}catch(e){prompt('',txt)}};
+ if(st._saved)return;st._saved=1;if(S.og==null||p>S.og)S.og=p;save();play(p>=70?'fanfare':'over')};
+og.onStart=()=>{og.st._saved=0};
+
+/* daily challenge: same 10 questions for everyone today */
+const dayKey=()=>new Date().toISOString().slice(0,10);
+const dayNum=()=>Math.floor((Date.parse(dayKey())-Date.parse('2026-12-15'))/864e5)+1;
+let DQ=[];
+function buildDaily(){
+ const seed=[...dayKey()].reduce((s,c)=>s*31+c.charCodeAt(0)|0,7);const keep=R;R=seeded(seed);
+ const mix=[...ITEM_GENS.filter(x=>x[0]!=='fact'),...GAME_GENS];
+ try{DQ=[];const seen=new Set();for(let k=0;DQ.length<10&&k<60;k++){const f=pickGen(mix),Q=f(T.en),key=Q.q+'|'+Q.opts[Q.a]?.t;if(!seen.has(key)){seen.add(key);DQ.push(f)}}}finally{R=keep}
+}
+const daily=Quiz($('#dBox'),{rounds:10,
+ intro:t=>{const d=S.daily;if(d.day===dayKey()&&d.done)return dailyEnd(t,d);
+  return `<div class="intro"><span class="badge">${t.dNum(dayNum())}</span><h2>${t.dT}</h2><p>${t.dI}</p>${S.dbest!=null?`<p>${t.dBest}: <b>${S.dbest}/10</b></p>`:''}<button class="b go" data-go>${t.dStart}</button></div>`},
+ next:n=>DQ[n],
+ head:(t,st)=>`<p class="lead" style="margin:0">${t.dNum(dayNum())}</p><span class="cnt">${t.right} <b>${st.ok}</b> / <b>${st.n}</b></span>`,
+ onEnd:t=>dailyEnd(t,S.daily)});
+daily.onStart=()=>{if(S.daily.day===dayKey()&&S.daily.done){daily.st.started=false;daily.render();return}S.daily={day:dayKey(),res:[],done:false};save()};
+daily.onPick=ok=>{S.daily.res.push(ok);if(S.daily.res.length>=10){S.daily.done=true;const s=S.daily.res.filter(Boolean).length;if(S.dbest==null||s>S.dbest)S.dbest=s}save();dailyDot()};
+daily.afterEnd=()=>{bindShare()};
+daily.lastLabel=t=>t.ogSee;
+function dailyEnd(t,d){
+ const s=d.res.filter(Boolean).length,grid=d.res.map(x=>x?'🟩':'🟥').join('');
+ const ms=Date.parse(dayKey())+864e5-Date.now(),h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);
+ return `<div class="rank pop"><span class="badge">${t.dNum(dayNum())}</span><div class="pc">${s}/10</div><div class="grid">${grid}</div><p class="lead">${t.dDone} ${t.dNext(`${h}h ${m}m`)}</p><button class="b go" id="dShare" style="max-width:420px;margin:0 auto">${t.dShare}</button></div>`;
+}
+function bindShare(){const b=$('#dShare');if(!b)return;b.onclick=async()=>{const d=S.daily,s=d.res.filter(Boolean).length;
+ const txt=`RoLimiteds ${L().dNum(dayNum())}: ${s}/10\n${d.res.map(x=>x?'🟩':'🟥').join('')}\n${location.origin}/daily`;
+ try{await navigator.clipboard.writeText(txt);b.textContent=L().dCopied;play('coin')}catch(e){prompt('',txt)}}}
+const dailyDot=()=>{$('#dailyDot').hidden=S.daily.day===dayKey()&&S.daily.done};
+
+/* ---------- Roblox account + leaderboard (needs the API in /api, a Cloudflare Worker) ---------- */
+const API=['localhost','127.0.0.1'].includes(location.hostname)?'http://localhost:8787':'https://wol-api.crimson-cake-b5f4.workers.dev';
+const API_ON=!API.includes('WORKERS_SUBDOMAIN');
+let ME=null,LB={data:null};
+const tok=()=>S.token||'';
+async function api(path,body,{method}={}){
+ const r=await fetch(API+path,{cache:'no-store',method:method||(body?'POST':'GET'),headers:{'content-type':'application/json',...(tok()?{authorization:'Bearer '+tok()}:{})},body:body?JSON.stringify(body):undefined,keepalive:!!body&&path==='/ranked/answer'});
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||r.status),{code:j.error,status:r.status});return j;
+}
+function acctRender(){const b=$('#acct'),t=L();
+ if(!API_ON){b.hidden=true;return}
+ if(ME){b.className='acct on';b.innerHTML=`${ME.avatar?im(ME.avatar):''}<span>${esc(ME.display||ME.name)}</span>${ME.value!=null?`<small>${RBX}${compact(ME.value)}</small>`:''}`;b.title=t.me}
+ else{b.className='acct';b.textContent=t.connect;b.title=''}}
+$('#acct').onclick=()=>{play('click');ME?openMe():openConnect()};
+const dlg=$('#dlg');
+function show(h){$('#dlgBody').innerHTML=`<div class="dlg" style="position:relative"><button class="x" data-x aria-label="${L().close}">×</button>${h}</div>`;
+ $('#dlgBody').querySelector('[data-x]').onclick=()=>dlg.close();if(!dlg.open)dlg.showModal()}
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+function openConnect(err=''){const t=L();
+ show(`<h3>${t.cT}</h3><p>${t.cI}</p><form id="cf" style="display:grid;gap:10px"><input id="cu" autocomplete="username" maxlength="20" placeholder="${t.cUser}" aria-label="${t.cUser}" value="${esc(S.lastUser||'')}"><button class="b go">${t.cNext}</button></form><p class="err" id="ce">${esc(err)}</p>`);
+ const f=$('#cf');setTimeout(()=>$('#cu').focus(),50);
+ f.onsubmit=async e=>{e.preventDefault();const u=$('#cu').value.trim();if(!u)return;S.lastUser=u;save();f.querySelector('button').disabled=true;
+  try{const r=await api('/link/start',{username:u});openCode(r)}catch(e){$('#ce').textContent=e.code==='not_found'?t.cNotFound:t.cErr;f.querySelector('button').disabled=false}}}
+function openCode(p,err=''){const t=L();
+ show(`<div class="who">${im(p.avatar)}<div><b>${esc(p.display)}</b><span>@${esc(p.name)}</span></div></div>
+  <ol><li>${t.cSteps[0]}</li><li>${t.cSteps[1]}</li><li>${t.cSteps[2]}</li></ol><div class="code"><span id="cw">${esc(p.words)}</span><button id="cc">${t.copy}</button></div><ol start="4"><li>${t.cSteps[3]}</li></ol>
+  <p>${t.cWhy}</p><button class="b go" id="cv">${t.cCheck}</button><p class="err" id="ce">${esc(err)}</p><button class="b sec" id="cb">${t.cBack}</button>`);
+ $('#cc').onclick=async()=>{try{await navigator.clipboard.writeText(p.words);$('#cc').textContent=t.copied}catch(e){}};
+ $('#cb').onclick=()=>openConnect();
+ $('#cv').onclick=async()=>{$('#cv').disabled=true;try{const r=await api('/link/verify',{id:p.id});S.token=r.token;save();ME=r.user;acctRender();play('cash');openMe();lbLoad();rkRender();homeRender()}
+  catch(e){$('#ce').textContent=e.code==='no_costume'?t.cNo:t.cErr;$('#cv').disabled=false;play('lose')}}}
+function openMe(){const t=L(),m=ME,r=m.ranked||{};
+ show(`<div class="who">${im(m.avatar)}<div><b>${esc(m.display)}</b><span>@${esc(m.name)} · <a href="https://www.roblox.com/users/${m.id}/profile" target="_blank" rel="noopener">Roblox</a> · <a href="https://www.rolimons.com/player/${m.id}" target="_blank" rel="noopener">Rolimons</a></span></div></div>
+  <div class="kpis"><div class="kpi"><span>${t.inv}</span><b>${m.private?t.priv:m.value!=null?RBX+fmt(m.value):'—'}</b></div><div class="kpi"><span>${t.rap}</span><b>${m.private?'—':m.rap!=null?RBX+fmt(m.rap):'—'}</b></div>
+  <div class="kpi"><span>${t.rkWeek}</span><b>${r.week!=null?fmt(r.week):'—'}</b><small>${r.rank?t.rkRank(r.rank,r.total):''}</small></div><div class="kpi"><span>${t.rkAll}</span><b>${r.best!=null?fmt(r.best):'—'}</b></div></div>
+  <button class="b sec" id="lo">${t.logout}</button>`);
+ $('#lo').onclick=()=>{api('/logout',{}).catch(()=>{});logout()}}
+function logout(silent){ME=null;S.token='';save();acctRender();if(!silent)dlg.close();lbRender();rkRender();homeRender()}
+async function loadMe(){if(!API_ON||!tok())return;try{ME=await api('/me');acctRender();rkRender();homeRender()}catch(e){if(e.status===401)logout(true)}}
+const dur=ms=>{ms=Math.max(0,ms);const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),tr=S.lang==='tr';
+ return d?`${d}${tr?'g':'d'} ${h}${tr?'sa':'h'}`:h?`${h}${tr?'sa':'h'} ${m}${tr?'dk':'m'}`:`${m}${tr?'dk':'m'}`};
+document.addEventListener('click',e=>{if(e.target.closest('[data-connect]')){play('click');openConnect()}});
+
+/* ---------- leaderboard: one board, this week's ranked runs ---------- */
+async function lbLoad(){if(!API_ON){lbRender();return}try{LB.data=await api('/board')}catch(e){LB.data={rows:[],err:1}}lbRender();homeRender()}
+const lbRows=(rows,n)=>`<div class="lb">${rows.slice(0,n).map((r,i)=>`<a class="lbr${ME&&ME.id===r.id?' me':''}" href="https://www.roblox.com/users/${r.id}/profile" target="_blank" rel="noopener" style="text-decoration:none"><span class="rk">${i+1}</span>${im(r.avatar)}<span class="nm">${esc(r.display)}<small>@${esc(r.name)}</small></span><span class="sc">${fmt(r.score)}</span></a>`).join('')}</div>`;
+function lbBody(t,n){const d=LB.data;
+ if(!API_ON)return `<p class="empty">${t.lbOff}</p>`;if(!d)return `<p class="empty">${t.loading}</p>`;
+ if(!d.rows.length)return `<p class="empty">${d.err?t.cErr:t.lbNone}</p>`;return lbRows(d.rows,n)}
+function lbRender(){const t=L(),box=$('#lbBox'),d=LB.data;
+ box.innerHTML=`<div class="qhead"><div><h2 class="t">${t.lbT}</h2><p class="lead" style="margin:0">${t.lbWeek}${d?.ends?' · '+t.lbReset(dur(d.ends-Date.now())):''}</p></div><a class="b go" href="/ranked" style="width:auto;text-decoration:none">${t.lbPlay}</a></div>${lbBody(t,100)}`}
+
+/* ---------- ranked: the server picks the item and keeps the clock ---------- */
+const RK={st:'idle',run:null,q:null,score:0,lives:3,n:0,last:null,end:null,busy:false,tmr:0,err:''};
+function rkTimer(){clearTimeout(RK.tmr);const q=RK.q;if(!q)return;const bar=$('#rkTm');
+ if(bar){bar.style.transition='none';bar.style.transform='scaleX(1)';requestAnimationFrame(()=>requestAnimationFrame(()=>{bar.style.transition=`transform ${q.ms/1000}s linear`;bar.style.transform='scaleX(0)'}))}
+ RK.tmr=setTimeout(()=>rkAnswer(-1),q.ms)}
+function rkRender(){const t=L(),box=$('#rkBox');if(!box)return;
+ const hearts=`<span class="hearts">${[0,1,2].map(i=>`<i class="${i<RK.lives?'':'off'}"></i>`).join('')}</span>`;
+ const last=RK.last?`<div class="res ${RK.last.ok?'ok':'no'}"><h3><span class="wl">${RK.last.ok?'W':'L'}</span>${esc(RK.last.n)}${RK.last.ok?` <span class="val">+${RK.last.gained}</span>`:''}</h3><p>${RK.last.left?t.rkLeft+' ':RK.last.late?t.rkLate+' ':''}${t.rkWas(fmt(RK.last.value))} · ${t.uq1}: ${fmt(RK.last.line)}</p></div>`:'';
+ if(RK.st==='play'&&RK.q){const q=RK.q;
+  box.innerHTML=`<div class="qhead"><div class="rkhud"><span class="cnt">${t.rkScore} <b>${fmt(RK.score)}</b></span>${hearts}</div><span class="cnt">#${RK.n+1}</span></div>
+  <div class="timer"><i id="rkTm"></i></div>
+  <div class="item" style="margin-top:12px"><div class="thumb">${im(q.i,q.n)}${ltag(q)}</div><div>
+   <div class="iname">${esc(q.n)}</div><p class="by">${q.a?`<b>${esc(q.a)}</b>`:''}${q.y?(q.a?' · ':'')+q.y:''}&nbsp;</p>
+   <div class="rows"><div class="r"><span>${t.uq1}</span><div class="price">${RBX}${fmt(q.line)}</div></div></div>
+   <p class="ask">${t.askV}</p>
+   <div class="btns"><button class="b up" data-rkp="1"${RK.busy?' disabled':''}>▲ ${t.over}</button><button class="b down" data-rkp="0"${RK.busy?' disabled':''}>▼ ${t.under}</button></div>
+   ${last}</div></div>`;
+  return}
+ if(RK.st==='end'){const i=RK.end||{};
+  box.innerHTML=`<div class="rcard pop"><div class="tier t4">${fmt(RK.score)}</div><h3>${t.rkEnd}</h3><p class="lead" style="margin:0">${i.rank?t.rkRank(i.rank,i.total):''}</p></div>
+  <div class="kpis" style="max-width:520px;margin:16px auto 0"><div class="kpi"><span>${t.rkWeek}</span><b>${i.week!=null?fmt(i.week):'—'}</b></div><div class="kpi"><span>${t.rkAll}</span><b>${i.best!=null?fmt(i.best):'—'}</b></div></div>
+  <div style="max-width:520px;margin:0 auto">${last}</div>
+  <div class="row" style="max-width:520px;margin:14px auto 0"><button class="b go" data-rkgo>${t.rkAgain}</button><a class="b sec" href="/leaderboard" style="text-decoration:none">${t.rkBoard}</a></div>`;
+  return}
+ const r=ME?.ranked;
+ box.innerHTML=`<div class="intro"><h2>${t.rkT}</h2><p>${t.rkI}</p><ol class="rules">${t.rkRules.map(x=>`<li>${x}</li>`).join('')}</ol>
+  ${r&&r.week!=null?`<p>${t.rkWeek}: <b>${fmt(r.week)}</b>${r.rank?' · '+t.rkRank(r.rank,r.total):''}</p>`:''}
+  ${!API_ON?`<p>${t.lbOff}</p>`:ME?`<button class="b go" data-rkgo style="max-width:420px;justify-self:center"${RK.busy?' disabled':''}>${t.rkStart}</button>`:`<p><b>${t.rkNeed}</b></p><button class="acct" data-connect style="justify-self:center;min-height:46px;font-size:17px">${t.connect}</button>`}
+  ${RK.err?`<p class="err">${RK.err}</p>`:''}</div>`}
+async function rkStart(){if(RK.busy||!ME)return;RK.busy=true;RK.err='';play('click');rkRender();
+ try{const r=await api('/ranked/start',{});Object.assign(RK,{st:'play',run:r.run,q:r.q,score:0,lives:r.lives,n:0,last:null,end:null});ME.ranked=r.info}
+ catch(e){RK.st='idle';RK.err=e.status===401?'':L().rkErr;if(e.status===401)logout(true)}
+ RK.busy=false;rkRender();if(RK.st==='play')rkTimer()}
+async function rkAnswer(p,left){if(RK.st!=='play'||RK.busy)return;RK.busy=true;clearTimeout(RK.tmr);const q=RK.q;
+ document.querySelectorAll('[data-rkp]').forEach(b=>b.disabled=true);
+ try{const r=await api('/ranked/answer',{run:RK.run,pick:p});
+  RK.last={ok:r.ok,late:r.late&&p>=0,left:!!left,gained:r.gained,value:r.value,n:q.n,line:q.line};
+  Object.assign(RK,{score:r.score,lives:r.lives,n:r.n});if(r.info&&ME)ME.ranked=r.info;
+  if(r.done){RK.st='end';RK.end=r.info;RK.q=null;play('over');if(r.info?.rank===1)setTimeout(()=>play('fanfare'),500);acctRender()}
+  else{RK.q=r.q;r.ok?winSound(r.n):play('lose')}}
+ catch(e){RK.st='idle';RK.err=L().rkErr}
+ RK.busy=false;rkRender();if(RK.st==='play')rkTimer()}
+// leaving the page during a question counts as a wrong answer, so looking values up elsewhere doesn't pay
+function rkLeave(){if(RK.st==='play'&&!RK.busy)rkAnswer(-1,true)}
+addEventListener('visibilitychange',()=>{if(document.hidden)rkLeave()});
+addEventListener('blur',()=>{if(cur==='ranked')rkLeave()});
+document.addEventListener('click',e=>{if(e.target.closest('[data-rkgo]'))rkStart();const b=e.target.closest('[data-rkp]');if(b&&!b.disabled)rkAnswer(+b.dataset.rkp)});
+// no right-click menu on the site (text fields keep theirs)
+document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});
+document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault()});
+$('#v-ranked').addEventListener('copy',e=>e.preventDefault());
+
+/* ---------- home: news, game of the day vote, top players, all modes ---------- */
+let NEWS=[],VOTE=null;
+async function homeLoad(){
+ fetch('/news.json?'+Math.floor(Date.now()/6e4)).then(r=>r.ok?r.json():[]).then(d=>{NEWS=Array.isArray(d)?d:d.items||[];homeRender()}).catch(()=>{});
+ if(API_ON)api('/vote').then(v=>{VOTE=v;homeRender()}).catch(()=>{VOTE={err:1};homeRender()});
+ lbLoad()}
+async function vote(p){if(!VOTE?.options)return;try{VOTE=await api('/vote',{p});play('coin');homeRender()}catch(e){}}
+document.addEventListener('click',e=>{const v=e.target.closest('[data-vote]');if(v)vote(+v.dataset.vote)});
+const art=(m)=>{const top=IV.length?IV.slice().sort((a,b)=>b.v-a.v):[];const pickI=k=>top[k]?.i;
+ const g=x=>G.find(y=>y.p===x)?.i;
+ switch(m){
+  case 'ranked':return [pickI(0)];
+  case 'over-under':return [pickI(3)];
+  case 'which':return [pickI(5),pickI(8),'vs'];
+  case 'trade':return [pickI(12),pickI(2),'vs'];
+  case 'daily':return [pickI(20),g(1818)||pickI(25)];
+  case 'og':return ['full',g(1818)||g(189707)];
+  case 'games':return ['full',g(920587237)||G[0]?.i];
+  case 'leaderboard':return [ME?.avatar||pickI(1)];
+ }};
+function artHtml(m){const a=art(m)||[];const full=a[0]==='full',imgs=a.filter(x=>x&&x!=='full'&&x!=='vs');
+ const body=a.includes('vs')&&imgs.length>1?`${im(imgs[0])}<span class="vs">VS</span>${im(imgs[1])}`:imgs.map(x=>im(x)).join('');
+ return `<div class="art${full?' full':''}">${m==='ranked'?`<span class="tag">${L().n9.toUpperCase()}</span>`:''}${body}</div>`}
+function homeRender(){const t=L(),box=$('#homeBox');if(!box)return;const N=NAMES(t);
+ const news=NEWS.filter(n=>n&&(n[S.lang]||n.en)).slice(0,3);
+ let vote='';
+ if(!API_ON)vote=`<p class="empty">${t.lbOff}</p>`;
+ else if(!VOTE)vote=`<p class="empty">${t.loading}</p>`;
+ else if(VOTE.err)vote=`<p class="empty">${t.cErr}</p>`;
+ else{const tot=Object.values(VOTE.counts||{}).reduce((a,b)=>a+b,0),shown=VOTE.mine!=null;
+  vote=`<p>${shown?t.hVoted:t.hVoteQ}</p><div class="vopts">${VOTE.options.map(g=>{const n=VOTE.counts[g.p]||0,pc=tot?Math.round(n/tot*100):0;
+   return `<button class="vopt${VOTE.mine===g.p?' mine':''}" data-vote="${g.p}">${im(g.i,g.n)}<span class="vn">${esc(g.n)}<small>${g.y}${g.c?' · '+esc(g.c):''}</small></span>${shown?`<span class="pc">${pc}%</span><span class="vp"><i style="width:${pc}%"></i></span>`:''}</button>`}).join('')}</div>
+   <p style="margin:10px 0 0;color:var(--mute);font-size:15px">${t.hVotes(tot)} · ${t.lbReset(dur(VOTE.ends-Date.now()))}</p>
+   ${VOTE.winner?`<div class="win">${im(VOTE.winner.i)}<span>${t.hWin(esc(VOTE.winner.n),VOTE.winner.votes)} · <a href="https://www.roblox.com/games/${VOTE.winner.p}" target="_blank" rel="noopener">${t.play}</a></span></div>`:''}`}
+ const modes=['ranked','over-under','which','trade','daily','og','games'];
+ box.innerHTML=`<div class="hero">${$('.logo .lmark').outerHTML}<div><h1><span>Ro</span>Limiteds</h1><p>${t.hTag}</p>
+   <div class="row"><a class="b go" href="/ranked" style="text-decoration:none">${t.lbPlay}</a>${API_ON&&!ME?`<button class="b sec" data-connect>${t.connect}</button>`:''}</div></div></div>
+  ${news.length?`<div class="card hcard news"><h3>${t.hNews}</h3>${news.map(n=>`<div class="ni">${n.date?`<small>${esc(n.date)}</small>`:''}<div>${esc(n[S.lang]||n.en)}</div></div>`).join('')}</div>`:''}
+  <h3 class="hh">${t.hModes}</h3>
+  <div class="modes">${modes.map(m=>`<a class="mode${m==='ranked'?' hot':''}" href="/${PATHS[m]}">${artHtml(m)}<div class="tx"><b>${N[m]}</b><span>${t.hm[m]}</span></div></a>`).join('')}</div>
+  <div class="hgrid"><div class="card hcard"><h3>${t.hVote}</h3>${vote}</div>
+   <div class="card hcard"><h3>${t.hTop}</h3><p>${t.lbWeek}</p>${lbBody(t,5)}<a class="b sec" href="/leaderboard" style="margin-top:12px;text-decoration:none">${t.rkBoard}</a></div></div>`}
+let onView=v=>{if(v==='leaderboard')lbLoad();if(v==='home')homeLoad()};
+
+/* ---------- keys ---------- */
+addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,textarea'))return;
+ if(cur==='over-under'){if(e.key==='ArrowUp'&&!ua.done){e.preventDefault();uaGuess(true)}else if(e.key==='ArrowDown'&&!ua.done){e.preventDefault();uaGuess(false)}else if(e.key==='Enter'&&ua.done){uaNew()}}
+ if(cur==='which'){if(!hg.done){if(e.key==='ArrowLeft')hgPick(0);else if(e.key==='ArrowRight')hgPick(1)}else if(e.key==='Enter')hgNew()}
+ if(cur==='trade'){if(!tr.done){if(e.key==='w'||e.key==='W')trPick(true);else if(e.key==='l'||e.key==='L')trPick(false)}else if(e.key==='Enter')trNew()}
+ if($('#dlg').open)return;
+ if(cur==='ranked'&&RK.st==='play'){if(e.key==='ArrowUp'){e.preventDefault();rkAnswer(1)}else if(e.key==='ArrowDown'){e.preventDefault();rkAnswer(0)}return}
+ if(cur==='ranked'&&e.key==='Enter'&&RK.st!=='play'&&ME){rkStart();return}
+ const q={games:gq,og,daily}[cur];
+ if(q&&q.st.started&&!q.st.finished){if(/^[1-4]$/.test(e.key))q.pickKey(+e.key-1);else if(e.key==='Enter'&&q.st.done){e.preventDefault();q.pickKey(-1)}}
+});
+
+/* ---------- start ---------- */
+route();diffBtns();applyLang();dailyDot();acctRender();lbRender();rkRender();homeRender();loadMe();homeLoad();
+$('#uaName').textContent=L().loading;
+fetch('/data.json?'+Math.floor(Date.now()/6e5)).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+ DATA_T=d.t;srcLine();setInterval(srcLine,6e4);
+ I=d.items.filter(x=>x.i&&x.p!==1);
+ IV=I.filter(x=>x.v>0);IR=I.filter(x=>!x.v&&x.r>0&&x.d!==0);
+ IA=I.filter(x=>x.a&&x.a.trim()&&x.a.toLowerCase()!==x.n.toLowerCase()&&x.a.length<=8);
+ IY=I.filter(x=>x.y>=2006);IU=I.filter(x=>x.u);
+ // keep games most players have heard of: big hits, classics and popular old games
+ const CL=new Set([1818,189707,47324,192800,13822889,17541193,54865335,69184822,137885680,185655149,164051105,142823291,183364845,155615604,277751860,286090429,205224386,379614936,566399244,370731277,920587237,1224212277,735030788,738339342,863266079,606849621,893973440,1554960397,2317712696,1537690962,1962086868,1417427737,2788229376,4520749081,3260590327,2753915549,4623386862,4924922222,5130598377,6516141723,6284583030,9872472334,8737899170,12411473842]);
+ G=d.games.filter(x=>x.i&&x.y&&(x.v>=5e8||CL.has(x.p)||(x.y<=2015&&x.v>=5e7)));GO=G.filter(x=>x.y<=2015);
+ const IOLD=IY.filter(x=>x.y<=2012);
+ OGA={gPic:[GO],gOlder:[GO],gYear:[GO],gMaker:[GO],gVisits:[GO],iYear:[IOLD],iOlder:[IOLD],fact:[QOG]};
+ ticker();uaNew();hgNew();trNew();buildDaily();homeRender();
+ gq.start();og.render();daily.render();
+}).catch(e=>{console.error(e);$('#uaName').textContent=L().fail});
+}
+</script>
+</body>
+</html>
