@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>W or L</title>
+<title>RoLimiteds</title>
 <meta name="description" content="Roblox limited value game: guess if a limited's value is over or under, pick which is worth more, call trades a W or L, play the daily challenge, test how OG you are and answer endless Roblox game and item quizzes. Real Rolimons values, updated every hour. English and Turkish.">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
-<meta property="og:title" content="W or L: Roblox limited value game">
+<meta property="og:title" content="RoLimiteds: Roblox limited value game">
 <meta property="og:description" content="Over or under? W or L trade? Real Rolimons values, endless Roblox quizzes and a daily challenge.">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#191b1d">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='4' width='18' height='18' rx='4' fill='%2300b06f' transform='rotate(-6 11 13)'/%3E%3Crect x='13' y='11' width='17' height='17' rx='4' fill='%23e2231a' transform='rotate(5 21 19)'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='6' width='52' height='52' rx='13' fill='%2300b06f' transform='rotate(-7 32 32)'/%3E%3Cpath d='M22 48V16h12a9 9 0 0 1 2 17.8L44 48h-8l-7-13h-1v13z M28 22v8h5a4 4 0 0 0 0-8z' fill='%23fff' fill-rule='evenodd'/%3E%3Cpath d='M41 13l7 0 0 7' stroke='%23f6b702' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://tr.rbxcdn.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,6 +48,7 @@ header{background:var(--nav);border-bottom:1px solid var(--line);position:sticky
 .mark b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:6px;color:#fff}
 .mark .w{background:var(--green);transform:rotate(-8deg)}.mark .l{background:var(--red);transform:rotate(7deg)}
 .mark span{font-size:14px;color:var(--mute);font-weight:700;margin:0 2px}
+.lmark{width:38px;height:38px;flex:none;filter:drop-shadow(0 2px 3px #0004)}.word{font-weight:900;font-size:25px;letter-spacing:-.02em;line-height:1}.word .ro{color:var(--green)}
 .logo small{font-size:15px;color:var(--mute);font-weight:600}
 .sp{flex:1}
 .chip{display:inline-flex;align-items:center;gap:6px;background:var(--thumb);border-radius:8px;padding:0 10px;min-height:36px;font-size:15px;font-weight:700;color:var(--head)}
@@ -277,7 +278,7 @@ footer a{color:var(--head)}
 <header class="band">
  <div class="wrap">
   <div class="bar">
-   <a class="logo" href="#over-under"><span class="mark" aria-label="W or L"><b class="w">W</b><span>or</span><b class="l">L</b></span><small data-i="tag">Limited value game</small></a>
+   <a class="logo" href="#over-under" aria-label="RoLimiteds"><svg class="lmark" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="6" width="52" height="52" rx="13" fill="#00b06f" transform="rotate(-7 32 32)"/><path d="M22 48V16h12a9 9 0 0 1 2 17.8L44 48h-8l-7-13h-1v13z M28 22v8h5a4 4 0 0 0 0-8z" fill="#fff" fill-rule="evenodd"/><path d="M41 13h7v7" stroke="#f6b702" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="word"><span class="ro">Ro</span>Limiteds</span><small data-i="tag">Limited value game</small></a>
    <div class="sp"></div>
    <span class="chip" id="totC"><span data-i="pts">Points</span><svg class="rbx"><use href="#rbx"/></svg><b id="tot">0</b></span>
    <span class="chip"><span data-i="bestAll">Best streak</span><b id="bestAll">0</b></span>
@@ -836,7 +837,7 @@ const og=Quiz($('#ogIn'),{rounds:10,timer:20,
 og.lastLabel=t=>t.ogSee;
 og.onRender=()=>{const t=L();$('#ogH').textContent=t.ogT;$('#ogC').innerHTML=og.st.started&&!og.st.finished?`${t.pts} <b>${og.st.pts}</b>`:S.og!=null?`${t.best} <b>${S.og}%</b>`:'OG'};
 og.afterEnd=()=>{const st=og.st,t=L(),p=Math.round(st.pts/Math.max(1,st.max)*100);
- const b=$('#ogShare');if(b)b.onclick=async()=>{const txt=`W or L · ${t.ogT} ${p}% · ${t.ranks[tierOf(p)][0]}\n${st.res.map(x=>x?'🟩':'🟥').join('')}\n${location.origin+location.pathname}#og`;try{await navigator.clipboard.writeText(txt);b.textContent=t.copied;play('coin')}catch(e){prompt('',txt)}};
+ const b=$('#ogShare');if(b)b.onclick=async()=>{const txt=`RoLimiteds · ${t.ogT} ${p}% · ${t.ranks[tierOf(p)][0]}\n${st.res.map(x=>x?'🟩':'🟥').join('')}\n${location.origin+location.pathname}#og`;try{await navigator.clipboard.writeText(txt);b.textContent=t.copied;play('coin')}catch(e){prompt('',txt)}};
  if(st._saved)return;st._saved=1;if(S.og==null||p>S.og)S.og=p;save();acctOg(p);play(p>=70?'fanfare':'over')};
 og.onStart=()=>{og.st._saved=0};
 
@@ -865,7 +866,7 @@ function dailyEnd(t,d){
  return `<div class="rank pop"><span class="badge">${t.dNum(dayNum())}</span><div class="pc">${s}/10</div><div class="grid">${grid}</div><p class="lead">${t.dDone} ${t.dNext(`${h}h ${m}m`)}</p><button class="b go" id="dShare" style="max-width:420px;margin:0 auto">${t.dShare}</button></div>`;
 }
 function bindShare(){const b=$('#dShare');if(!b)return;b.onclick=async()=>{const d=S.daily,s=d.res.filter(Boolean).length;
- const txt=`W or L ${L().dNum(dayNum())}: ${s}/10\n${d.res.map(x=>x?'🟩':'🟥').join('')}\n${location.origin+location.pathname}#daily`;
+ const txt=`RoLimiteds ${L().dNum(dayNum())}: ${s}/10\n${d.res.map(x=>x?'🟩':'🟥').join('')}\n${location.origin+location.pathname}#daily`;
  try{await navigator.clipboard.writeText(txt);b.textContent=L().dCopied;play('coin')}catch(e){prompt('',txt)}}}
 const dailyDot=()=>{$('#dailyDot').hidden=S.daily.day===dayKey()&&S.daily.done};
 
