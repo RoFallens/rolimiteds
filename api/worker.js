@@ -68,12 +68,89 @@ async function auth(req, env) {
   return row || null;
 }
 
-const pub = (u) => ({ id: u.id, name: u.name, display: u.display, avatar: u.avatar, points: u.points, og: u.og, value: u.value, rap: u.rap, private: !!u.private });
+const pub = (u) => ({ id: u.id, name: u.name, display: u.display, avatar: u.avatar, value: u.value, rap: u.rap, private: !!u.private });
 
-async function ranks(env, u) {
-  const total = (await env.DB.prepare("SELECT COUNT(*) n FROM users").first()).n;
-  const p = (await env.DB.prepare("SELECT COUNT(*) n FROM users WHERE points > ?").bind(u.points).first()).n + 1;
-  return { points: p, total };
+// ---------- ranked: the server asks the questions, keeps the answers and the clock ----------
+// The leaderboard only takes scores from here, so nobody can send made-up points.
+const LIMIT_MS = 10000, GRACE_MS = 1500, LIVES = 3;
+const rand = () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
+// Weeks start on Monday 00:00 UTC; the board resets every week.
+function weekOf(t = Date.now()) {
+  const d = new Date(t); d.setUTCHours(0, 0, 0, 0);
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+  return { key: d.toISOString().slice(0, 10), ends: d.getTime() + 7 * 864e5 };
+}
+
+// Item and game data comes from the site's own data.json, refreshed hourly by GitHub.
+// well-known classics (same list the data script starts from)
+const CLASSICS = new Set([1818, 189707, 47324, 192800, 13822889, 17541193, 54865335, 69184822, 137885680, 185655149, 164051105, 142823291, 183364845, 155615604, 277751860, 286090429, 205224386, 379614936, 566399244, 370731277, 920587237, 1224212277, 735030788, 738339342, 863266079, 606849621]);
+let DATA = null, DATA_AT = 0;
+async function data(env) {
+  if (DATA && Date.now() - DATA_AT < 30 * 60e3) return DATA;
+  let d = env.DATA_LOCAL;
+  if (!d) {
+    const r = await fetch(env.DATA_URL || "https://raw.githubusercontent.com/RoFallens/rolimiteds/main/data.json", { cf: { cacheTtl: 600 } });
+    if (!r.ok) throw new Error("data.json " + r.status);
+    d = await r.json();
+  }
+  DATA = {
+    items: d.items.filter((x) => x.v > 0 && x.i && x.p !== 1),
+    old: d.games.filter((x) => x.i && x.y && x.y <= 2016 && (CLASSICS.has(x.p) || x.v >= 3e8)),
+  };
+  DATA_AT = Date.now();
+  return DATA;
+}
+const niceLine = (t, v) => { const p = 10 ** Math.max(0, Math.floor(Math.log10(t)) - 1); let r = Math.round(t / p) * p; if (r === v) r += p; return r; };
+function newQuestion(items, n, seen) {
+  let it;
+  for (let k = 0; k < 50; k++) { it = items[Math.floor(rand() * items.length)]; if (!seen.includes(it.id)) break; }
+  // the number gets closer to the real value as the run goes on
+  const lo = Math.max(0.05, 0.25 - n * 0.012), f = lo + rand() * 0.15;
+  const line = niceLine(rand() < 0.5 ? it.v * (1 - f) : it.v * (1 + f), it.v);
+  return { it, line, up: it.v > line ? 1 : 0 };
+}
+const qOut = (q) => ({ id: q.it.id, n: q.it.n, a: q.it.a || "", i: q.it.i, u: q.it.u ? 1 : 0, y: q.it.y || 0, line: q.line, ms: LIMIT_MS });
+
+async function rankedInfo(env, uid) {
+  const w = weekOf();
+  const mine = await env.DB.prepare("SELECT score FROM ranked WHERE uid=? AND week=?").bind(uid, w.key).first();
+  const all = await env.DB.prepare("SELECT MAX(score) s FROM ranked WHERE uid=?").bind(uid).first();
+  let rank = null;
+  if (mine) rank = (await env.DB.prepare("SELECT COUNT(*) n FROM ranked WHERE week=? AND score>?").bind(w.key, mine.score).first()).n + 1;
+  const total = (await env.DB.prepare("SELECT COUNT(*) n FROM ranked WHERE week=?").bind(w.key).first()).n;
+  return { week: mine?.score ?? null, best: all?.s ?? null, rank, total, ends: w.ends };
+}
+
+// ---------- game of the day vote: 4 old games a day, chosen the same way for everyone ----------
+const dayKey = (t = Date.now()) => new Date(t).toISOString().slice(0, 10);
+function seeded(str) {
+  let s = [...str].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7);
+  return () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 2 ** 32; };
+}
+function voteOptions(old, day) {
+  const r = seeded("vote" + day), pool = old.slice(), out = [];
+  while (out.length < 4 && pool.length) out.push(pool.splice(Math.floor(r() * pool.length), 1)[0]);
+  return out.map((g) => ({ p: g.p, n: g.n, i: g.i, y: g.y, c: g.c }));
+}
+async function voterId(req, env, day) {
+  const u = await auth(req, env);
+  if (u) return "u" + u.id;
+  const ip = req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for") || "local";
+  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("rl" + day + ip));
+  return "ip" + [...new Uint8Array(h)].slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+async function voteState(req, env) {
+  const d = await data(env), day = dayKey(), yday = dayKey(Date.now() - 864e5);
+  const opts = voteOptions(d.old, day), me = await voterId(req, env, day);
+  const { results } = await env.DB.prepare("SELECT place, COUNT(*) n FROM votes WHERE day=? GROUP BY place").bind(day).all();
+  const mine = await env.DB.prepare("SELECT place FROM votes WHERE day=? AND voter=?").bind(day, me).first();
+  const prev = (await env.DB.prepare("SELECT place, COUNT(*) n FROM votes WHERE day=? GROUP BY place ORDER BY n DESC LIMIT 1").bind(yday).first());
+  const yOpts = voteOptions(d.old, yday);
+  const win = prev ? yOpts.find((g) => g.p === prev.place) : yOpts[0];
+  return {
+    day, options: opts, counts: Object.fromEntries(results.map((r) => [r.place, r.n])), mine: mine?.place ?? null,
+    winner: win ? { ...win, votes: prev?.n || 0 } : null, ends: Date.parse(day) + 864e5,
+  };
 }
 
 export default {
@@ -117,33 +194,63 @@ export default {
           await env.DB.prepare("INSERT INTO tokens (token, id, created) VALUES (?,?,?)").bind(token, id, now()).run();
           let u = await env.DB.prepare("SELECT * FROM users WHERE id=?").bind(id).first();
           u = await refreshValue(env, u, true);
-          return json({ token, user: { ...pub(u), ranks: await ranks(env, u) } });
+          return json({ token, user: { ...pub(u), ranked: await rankedInfo(env, u.id) } });
         }
 
         case "/me": {
           let u = await auth(req, env);
           if (!u) return err("auth", 401);
           u = await refreshValue(env, u);
-          return json({ ...pub(u), ranks: await ranks(env, u) });
+          return json({ ...pub(u), ranked: await rankedInfo(env, u.id) });
         }
 
-        case "/score": {
+        case "/ranked/start": {
           const u = await auth(req, env);
           if (!u) return err("auth", 401);
-          // Points come from the browser, so cap how fast they can grow: about 1 point a second, at most 100 per call.
-          const add = Math.max(0, Math.min(100, Math.floor(Number(body.add) || 0)));
-          const since = u.last_score ? now() - u.last_score : 60;
-          const ok = Math.min(add, Math.max(5, since));
-          await env.DB.prepare("UPDATE users SET points=points+?, last_score=? WHERE id=?").bind(ok, now(), u.id).run();
-          return json({ points: u.points + ok });
+          const d = await data(env);
+          await env.DB.prepare("UPDATE runs SET done=1 WHERE uid=? AND done=0").bind(u.id).run();
+          const q = newQuestion(d.items, 0, []), id = crypto.randomUUID();
+          await env.DB.prepare("INSERT INTO runs (id, uid, score, lives, n, item, line, up, asked, done, created, seen) VALUES (?,?,0,?,0,?,?,?,?,0,?,?)")
+            .bind(id, u.id, LIVES, q.it.id, q.line, q.up, Date.now(), now(), String(q.it.id)).run();
+          return json({ run: id, score: 0, lives: LIVES, n: 0, q: qOut(q), info: await rankedInfo(env, u.id) });
         }
 
-        case "/og": {
+        case "/ranked/answer": {
           const u = await auth(req, env);
           if (!u) return err("auth", 401);
-          const pct = Math.max(0, Math.min(100, Math.round(Number(body.pct) || 0)));
-          await env.DB.prepare("UPDATE users SET og=MAX(COALESCE(og,0),?) WHERE id=?").bind(pct, u.id).run();
-          return json({ og: Math.max(u.og || 0, pct) });
+          const run = await env.DB.prepare("SELECT * FROM runs WHERE id=? AND uid=?").bind(String(body.run || ""), u.id).first();
+          if (!run || run.done) return err("no_run");
+          const d = await data(env);
+          const took = Date.now() - run.asked, late = took > LIMIT_MS + GRACE_MS;
+          const pick = body.pick === 1 || body.pick === 0 ? body.pick : -1;
+          const ok = !late && pick === run.up;
+          // 10 for a right answer, up to 5 more for answering fast
+          const gained = ok ? 10 + Math.max(0, 5 - Math.floor(took / 1000)) : 0;
+          const score = run.score + gained, lives = run.lives - (ok ? 0 : 1), n = run.n + 1, done = lives <= 0;
+          const item = d.items.find((x) => x.id === run.item);
+          let next = null, seen = String(run.seen || "").split(",").map(Number).slice(-60);
+          if (!done) { next = newQuestion(d.items, n, seen); seen.push(next.it.id); }
+          await env.DB.prepare("UPDATE runs SET score=?, lives=?, n=?, item=?, line=?, up=?, asked=?, done=?, seen=? WHERE id=?")
+            .bind(score, lives, n, next?.it.id ?? run.item, next?.line ?? run.line, next?.up ?? run.up, Date.now(), done ? 1 : 0, seen.join(","), run.id).run();
+          if (gained) {
+            const w = weekOf();
+            await env.DB.prepare(`INSERT INTO ranked (uid, week, score, at) VALUES (?,?,?,?)
+              ON CONFLICT(uid, week) DO UPDATE SET score=excluded.score, at=excluded.at WHERE excluded.score > ranked.score`).bind(u.id, w.key, score, now()).run();
+          }
+          return json({
+            ok, late, pick, value: item?.v ?? null, rap: item?.r ?? null, up: run.up, gained, score, lives, n, done,
+            q: next ? qOut(next) : null, info: done || gained ? await rankedInfo(env, u.id) : undefined,
+          });
+        }
+
+        case "/vote": {
+          if (req.method === "POST") {
+            const st = await voteState(req, env), p = Number(body.p);
+            if (!st.options.some((g) => g.p === p)) return err("bad_option");
+            const me = await voterId(req, env, st.day);
+            await env.DB.prepare("INSERT INTO votes (day, voter, place) VALUES (?,?,?) ON CONFLICT(day, voter) DO UPDATE SET place=excluded.place").bind(st.day, me, p).run();
+          }
+          return json(await voteState(req, env));
         }
 
         case "/logout": {
@@ -153,11 +260,13 @@ export default {
         }
 
         case "/board": {
-          const col = { points: "points", value: "value", og: "og" }[url.searchParams.get("by")] || "points";
+          // one board: this week's best ranked runs
+          const w = weekOf();
           const { results } = await env.DB.prepare(
-            `SELECT id, name, display, avatar, ${col} AS score FROM users WHERE ${col} IS NOT NULL AND ${col} > 0 ORDER BY ${col} DESC LIMIT 100`).all();
-          return new Response(JSON.stringify({ by: col, rows: results }), {
-            headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=30", ...CORS },
+            `SELECT u.id, u.name, u.display, u.avatar, r.score FROM ranked r JOIN users u ON u.id=r.uid
+             WHERE r.week=? ORDER BY r.score DESC, r.at ASC LIMIT 100`).bind(w.key).all();
+          return new Response(JSON.stringify({ week: w.key, ends: w.ends, rows: results }), {
+            headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...CORS },
           });
         }
       }
@@ -173,5 +282,6 @@ export default {
     const { results } = await env.DB.prepare("SELECT * FROM users ORDER BY COALESCE(value_at,0) ASC LIMIT 40").all();
     for (const u of results) { await refreshValue(env, u, true); await new Promise((r) => setTimeout(r, 1500)); }
     await env.DB.prepare("DELETE FROM pending WHERE created < ?").bind(now() - 86400).run();
+    await env.DB.prepare("DELETE FROM runs WHERE created < ?").bind(now() - 86400).run();
   },
 };

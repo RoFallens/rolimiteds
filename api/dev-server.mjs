@@ -1,4 +1,4 @@
-// Runs worker.js on this computer for testing, with a local SQLite file standing in for D1.
+﻿// Runs worker.js on this computer for testing, with a local SQLite file standing in for D1.
 //   node api/dev-server.mjs            -> http://localhost:8787
 //   DEV_SKIP_VERIFY=1 node api/dev-server.mjs   (accept any costume, for testing the rest)
 import http from "node:http";
@@ -20,7 +20,7 @@ const D1 = {
     return st;
   },
 };
-const env = { DB: D1, DEV_SKIP_VERIFY: process.env.DEV_SKIP_VERIFY || "" };
+const env = { DB: D1, DEV_SKIP_VERIFY: process.env.DEV_SKIP_VERIFY || "", DATA_LOCAL: JSON.parse(readFileSync(new URL("../data.json", import.meta.url), "utf8")) };
 
 http.createServer(async (req, res) => {
   const chunks = [];
