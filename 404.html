@@ -1084,7 +1084,10 @@ addEventListener('keydown',e=>{
 /* ---------- start ---------- */
 route();diffBtns();applyLang();dailyDot();acctRender();lbRender();rkRender();homeRender();loadMe();homeLoad();
 $('#uaName').textContent=L().loading;
-fetch('/data.json?'+Math.floor(Date.now()/6e5)).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+// saved data (pictures, years, games) + live Rolimons values from our server (refreshed every 10 min)
+const liveVals=API_ON?fetch(API+'/values').then(r=>r.ok?r.json():null).catch(()=>null):Promise.resolve(null);
+Promise.all([fetch('/data.json?'+Math.floor(Date.now()/6e5)).then(r=>{if(!r.ok)throw 0;return r.json()}),liveVals]).then(([d,lv])=>{
+ if(lv&&lv.items){for(const x of d.items){const l=lv.items[x.id];if(l){x.r=l[0];x.v=l[1];x.d=l[2];x.t=l[3];x.p=l[4];x.x=l[5]}}d.t=lv.t}
  DATA_T=d.t;srcLine();setInterval(srcLine,6e4);
  I=d.items.filter(x=>x.i&&x.p!==1);
  IV=I.filter(x=>x.v>0);IR=I.filter(x=>!x.v&&x.r>0&&x.d!==0);
